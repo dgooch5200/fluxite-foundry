@@ -9,16 +9,19 @@ import {
   currentEditor,
   resetAllStores,
   TEST_EDITOR_ID,
+  testUndoLabel,
 } from "test/utils";
 import { assetStorage } from "app/assetStorage";
 import { EntityId } from "app/persistentState";
 import { initUndo, undo } from "app/undo";
+import { updateCurrentEditor } from "features/deviceClassEditor/state";
 import { setDmxParamStates } from "features/deviceClassEditor/controller/state";
 import { ModelMenu, Structure3DViewport } from "./Viewport";
 import { gltfObjectNames } from "./sceneGraph";
 import { parseGltfAsset } from "./useGltf";
 import {
   addControlGroups,
+  addBeamAngles,
   addDimmers,
   addMotionParameters,
   addStructureWithRoot,
@@ -117,6 +120,32 @@ describe("Structure3DViewport", () => {
     act(() => slider.focus());
     await user.keyboard("{Home}");
     expect(slider).toHaveAttribute("aria-valuenow", "0");
+  });
+
+  it("has a slider for a beam's zoom, starting within its range", () => {
+    const zoom = EntityId("zoom");
+    addBeamAngles(zoom);
+    updateCurrentEditor(testUndoLabel("Set zoom range"), (editor) => {
+      editor.parameters[zoom].minimum = 20;
+      editor.parameters[zoom].maximum = 60;
+    });
+    addControlGroups([EntityId("group")], {
+      group: { parameters: [{ id: zoom }] },
+    });
+    addStructureWithRoot({
+      controls: [
+        control("beam", {
+          type: "controlGroups",
+          controlGroups: [EntityId("group")],
+        }),
+      ],
+    });
+    render(<Structure3DViewport onSelectNode={vi.fn()} />);
+
+    const slider = screen.getByRole("slider", { name: "zoom on base" });
+    expect(slider).toHaveAttribute("aria-valuemin", "20");
+    expect(slider).toHaveAttribute("aria-valuemax", "60");
+    expect(slider).toHaveAttribute("aria-valuenow", "20");
   });
 
   it("has buttons to orbit the camera and center it on the selection", () => {

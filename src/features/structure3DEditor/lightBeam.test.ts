@@ -1,14 +1,22 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { Box3, Group, Object3D, Raycaster, Vector3 } from "three";
+import {
+  Box3,
+  BufferAttribute,
+  Group,
+  Object3D,
+  Raycaster,
+  Vector3,
+} from "three";
 import { EntityId, Structure3DControl } from "app/persistentState";
 import {
   createEmptyDeviceClassEditor,
   currentEditor,
   resetAllStores,
 } from "test/utils";
-import { beamDimmers, LightBeam } from "./lightBeam";
+import { beamParameters, LightBeam } from "./lightBeam";
 import { buildStructureObject } from "./sceneGraph";
 import {
+  addBeamAngles,
   addControlGroups,
   addDimmers,
   addMotionParameters,
@@ -20,32 +28,35 @@ import {
 const MASTER = EntityId("master");
 const LEFT = EntityId("left");
 const RIGHT = EntityId("right");
+const HEAD_ZOOM = EntityId("head-zoom");
+const LEFT_ZOOM = EntityId("left-zoom");
 const HEAD = EntityId("head-group");
 const LEFT_CELL = EntityId("left-group");
 const RIGHT_CELL = EntityId("right-group");
 
-describe("beamDimmers", () => {
+describe("beamParameters", () => {
   beforeEach(() => {
     resetAllStores();
     createEmptyDeviceClassEditor();
     addMotionParameters();
     addDimmers(MASTER, LEFT, RIGHT);
+    addBeamAngles(HEAD_ZOOM, LEFT_ZOOM);
     addControlGroups([HEAD], {
       [HEAD]: {
         groups: [LEFT_CELL, RIGHT_CELL],
-        parameters: [{ id: PAN }, { id: MASTER }],
+        parameters: [{ id: PAN }, { id: MASTER }, { id: HEAD_ZOOM }],
       },
-      [LEFT_CELL]: { parameters: [{ id: LEFT }] },
+      [LEFT_CELL]: { parameters: [{ id: LEFT }, { id: LEFT_ZOOM }] },
       [RIGHT_CELL]: { parameters: [{ id: RIGHT }] },
     });
   });
 
   const dimmersOf = (target: Structure3DControl["target"]) =>
-    beamDimmers(currentEditor(), target).map(({ id }) => id);
+    beamParameters(currentEditor(), target).dimmers.map(({ id }) => id);
   const dimmersOfGroups = (...controlGroups: EntityId[]) =>
     dimmersOf({ type: "controlGroups", controlGroups });
 
-  it("finds those of a group and the groups it is nested in", () => {
+  it("finds the dimmers of a group and the groups it is nested in", () => {
     expect(dimmersOfGroups(LEFT_CELL)).toEqual([MASTER, LEFT]);
     expect(dimmersOfGroups(HEAD)).toEqual([MASTER]);
   });
@@ -56,6 +67,17 @@ describe("beamDimmers", () => {
       LEFT,
       RIGHT,
     ]);
+  });
+
+  it("takes the zoom closest to the beam", () => {
+    const zoomOf = (group: EntityId) =>
+      beamParameters(currentEditor(), {
+        type: "controlGroups",
+        controlGroups: [group],
+      }).angle?.id;
+
+    expect(zoomOf(LEFT_CELL)).toBe(LEFT_ZOOM);
+    expect(zoomOf(RIGHT_CELL)).toBe(HEAD_ZOOM);
   });
 
   it("finds none in a group that doesn't exist", () => {
@@ -93,7 +115,7 @@ describe("LightBeam", () => {
         }),
       },
       [EntityId("head")],
-      { beamBrightness: () => brightness },
+      { beamLight: () => ({ brightness }) },
     );
 
   it("is as strong as its brightness, and gone at zero", () => {
@@ -112,8 +134,27 @@ describe("LightBeam", () => {
     expect(direction[axis]).toBeCloseTo(1);
   });
 
+  it("opens as wide as its beam angle, less the lens", () => {
+    const widthAt = (angle: number) => {
+      const positions = new LightBeam("z", {
+        brightness: 1,
+        angle,
+      }).geometry.getAttribute("position");
+      const { min, max } = new Box3().setFromBufferAttribute(
+        positions as BufferAttribute,
+      );
+      return { width: max.x - min.x, length: max.z - min.z };
+    };
+    const lens = widthAt(0).width;
+
+    // Half of a 90 degree beam is 45, so it widens as fast as it goes on.
+    const { width, length } = widthAt(90);
+    expect((width - lens) / 2).toBeCloseTo(length);
+    expect(widthAt(180).width).toBeLessThan(100);
+  });
+
   it("doesn't count towards the fixture's size or catch clicks", () => {
-    const beam = new LightBeam("z", 1);
+    const beam = new LightBeam("z", { brightness: 1 });
     const scene = new Group().add(beam);
     scene.updateMatrixWorld();
 

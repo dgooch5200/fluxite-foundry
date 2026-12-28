@@ -17,20 +17,32 @@ import {
   Structure3DControlTarget,
 } from "app/persistentState";
 
-const INTENSITY_LIBRARY = "org.esta.lib.intensity-color";
-const DIMMER_CLASS = CodexId("intensity/dimmer");
+const DIMMER = {
+  library: "org.esta.lib.intensity-color",
+  codexId: CodexId("intensity/dimmer"),
+};
+const BEAM_ANGLE = {
+  library: "org.esta.lib.shape",
+  codexId: CodexId("shape/zoom/beam-angle"),
+};
+
+export interface BeamParameters {
+  dimmers: ParameterReference[];
+  /** The fixture's zoom. */
+  angle?: ParameterReference;
+}
 
 /**
- * The dimmers of a beam: those in its control groups, and in the groups those
- * are nested in.
+ * The parameters that shape a beam: those in its control groups, and in the
+ * groups those are nested in.
  */
-export function beamDimmers(
+export function beamParameters(
   {
     parameters,
     controlGroups,
   }: Pick<DeviceClassDocument, "parameters" | "controlGroups">,
   target: Structure3DControlTarget,
-): ParameterReference[] {
+): BeamParameters {
   const parentOf = (id: EntityId) =>
     Object.keys(controlGroups)
       .map(EntityId)
@@ -46,31 +58,48 @@ export function beamDimmers(
       ? [target.parameter]
       : target.controlGroups.flatMap(members);
 
-  return references.filter((ref, index) => {
-    const classRef = parameters[ref.id]?.class;
-    return (
-      classRef?.type === "imported" &&
-      classRef.library === INTENSITY_LIBRARY &&
-      classRef.codexId === DIMMER_CLASS &&
-      // Groups can share a parent, or be alternatives that hold the same dimmer.
-      references.findIndex(
-        (other) => other.id === ref.id && other.index === ref.index,
-      ) === index
-    );
-  });
+  const ofClass = ({ library, codexId }: typeof DIMMER) =>
+    references.filter((ref, index) => {
+      const classRef = parameters[ref.id]?.class;
+      return (
+        classRef?.type === "imported" &&
+        classRef.library === library &&
+        classRef.codexId === codexId &&
+        // Groups can share a parent, or be alternatives that hold the same one.
+        references.findIndex(
+          (other) => other.id === ref.id && other.index === ref.index,
+        ) === index
+      );
+    });
+
+  // Every dimmer dims the beam, but only the innermost zoom sets its angle.
+  return { dimmers: ofClass(DIMMER), angle: ofClass(BEAM_ANGLE).at(-1) };
 }
 
-// Meters. TODO: the angle is fixed, whatever the fixture's zoom is.
+export interface BeamLight {
+  /** From 0 to 1. */
+  brightness: number;
+  /** Across the whole cone, in degrees. */
+  angle?: number;
+}
+
+export const DEFAULT_BEAM_ANGLE = 12;
+// Short of 180, where the cone would be infinitely wide.
+const MAX_BEAM_ANGLE = 170;
+
+// Meters
 const LENGTH = 2;
 const LENS_RADIUS = 0.05;
-const HALF_ANGLE = MathUtils.degToRad(6);
 
 const FORWARD = new Vector3(0, 0, 1);
 
 // Along +Z from the origin, fading out towards the far end.
-const GEOMETRY = (() => {
+function beamGeometry(angle: number): CylinderGeometry {
+  const halfAngle = MathUtils.degToRad(
+    MathUtils.clamp(angle, 0, MAX_BEAM_ANGLE) / 2,
+  );
   const geometry = new CylinderGeometry(
-    LENS_RADIUS + LENGTH * Math.tan(HALF_ANGLE),
+    LENS_RADIUS + LENGTH * Math.tan(halfAngle),
     LENS_RADIUS,
     LENGTH,
     48,
@@ -90,16 +119,19 @@ const GEOMETRY = (() => {
   // Empty, so the selection box and centering measure the fixture alone.
   geometry.boundingBox = new Box3();
   return geometry;
-})();
+}
 
-/** Shines from its origin along the given axis. Brightness is 0 to 1. */
+/** Shines from its origin along the given axis. */
 export class LightBeam extends Mesh<CylinderGeometry, MeshBasicMaterial> {
   // Ambient occlusion leaves out lines, and light shouldn't cast any.
   readonly isLine = true;
 
-  constructor(axis: Structure3DControl["axis"], brightness: number) {
+  constructor(
+    axis: Structure3DControl["axis"],
+    { brightness, angle = DEFAULT_BEAM_ANGLE }: BeamLight,
+  ) {
     super(
-      GEOMETRY,
+      beamGeometry(angle),
       new MeshBasicMaterial({
         color: 0xffd98a,
         opacity: brightness * 0.6,
@@ -118,6 +150,7 @@ export class LightBeam extends Mesh<CylinderGeometry, MeshBasicMaterial> {
   raycast() {}
 
   dispose() {
+    this.geometry.dispose();
     this.material.dispose();
   }
 }

@@ -59,15 +59,25 @@ export function addMotionResource(
   });
 }
 
-export function addDimmers(...ids: EntityId[]) {
-  updateCurrentEditor(testUndoLabel("Add dimmers"), (editor) => {
+export const addDimmers = (...ids: EntityId[]) =>
+  addParametersOfClass(ids, "org.esta.lib.intensity-color", "intensity/dimmer");
+
+export const addBeamAngles = (...ids: EntityId[]) =>
+  addParametersOfClass(ids, "org.esta.lib.shape", "shape/zoom/beam-angle");
+
+function addParametersOfClass(
+  ids: EntityId[],
+  library: string,
+  codexId: string,
+) {
+  updateCurrentEditor(testUndoLabel("Add parameters"), (editor) => {
     for (const id of ids) {
       editor.parameters[id] = {
         codexId: CodexId(id),
         class: {
           type: "imported",
-          library: "org.esta.lib.intensity-color",
-          codexId: CodexId("intensity/dimmer"),
+          library,
+          codexId: CodexId(codexId),
         },
         access: ["write"],
         lifetime: "runtime",

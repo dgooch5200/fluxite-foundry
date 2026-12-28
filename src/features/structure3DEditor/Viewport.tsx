@@ -61,7 +61,7 @@ import {
   EntityId,
   Parameter,
   ParameterReference,
-  Structure3DControlType,
+  Structure3DControl,
   Structure3DFinish,
   structure3DFinishes,
 } from "app/persistentState";
@@ -92,7 +92,7 @@ import {
   shadeSmooth,
   STRUCTURE_TO_THREE,
 } from "./sceneGraph";
-import { beamDimmers, LightBeam } from "./lightBeam";
+import { beamParameters, DEFAULT_BEAM_ANGLE, LightBeam } from "./lightBeam";
 import { frameObject, OrbitDirection, orbitCamera, zoomCamera } from "./camera";
 import {
   repairModelMesh,
@@ -275,12 +275,19 @@ const FACE_ORIENTATION = new ShaderMaterial({
   `,
 });
 
-// For parameters that don't give their own.
-const DEFAULT_RANGES: Record<Structure3DControlType, [number, number]> = {
-  rotate: [-180, 180],
-  linear: [-1, 1],
-  beam: [0, 1],
-};
+interface PoseDefaults {
+  /** For a parameter that doesn't give its own. */
+  range: [number, number];
+  /** Where a beam starts out, so that it can be seen. */
+  start?: number;
+}
+
+const POSE_DEFAULTS = {
+  rotate: { range: [-180, 180] },
+  linear: { range: [-1, 1] },
+  dimmer: { range: [0, 1], start: 1 },
+  beamAngle: { range: [0, 90], start: DEFAULT_BEAM_ANGLE },
+} satisfies Record<string, PoseDefaults>;
 
 interface PoseControl {
   id: string;
@@ -326,41 +333,53 @@ export const Structure3DViewport = ({
     parameterReferenceString({ parameters }, ref);
 
   const poseControls = useMemo(() => {
-    const dimmerKeys = new Set<string>();
+    const beamKeys = new Set<string>();
+
+    const posedBy = ({
+      type,
+      target,
+    }: Structure3DControl): (PoseDefaults & { ref: ParameterReference })[] => {
+      if (type === "beam") {
+        const { dimmers, angle } = beamParameters(
+          { parameters, controlGroups },
+          target,
+        );
+        return [
+          ...dimmers.map((ref) => ({ ref, ...POSE_DEFAULTS.dimmer })),
+          ...(angle ? [{ ref: angle, ...POSE_DEFAULTS.beamAngle }] : []),
+        ];
+      }
+      return target.type === "parameter"
+        ? [{ ref: target.parameter, ...POSE_DEFAULTS[type] }]
+        : [];
+    };
 
     return Object.entries(nodes).flatMap(([nodeId, node]) =>
-      node.controls.flatMap(({ type, target }, index) => {
-        const isBeam = type === "beam";
-        const refs = isBeam
-          ? beamDimmers({ parameters, controlGroups }, target)
-          : target.type === "parameter"
-            ? [target.parameter]
-            : [];
-
-        return refs.flatMap((ref): PoseControl[] => {
+      node.controls.flatMap((control, index) =>
+        posedBy(control).flatMap(({ ref, range, start }): PoseControl[] => {
           const key = parameterKey(ref);
-          if (isBeam) {
-            // Beams can share a dimmer, which needs only one slider.
-            if (dimmerKeys.has(key)) return [];
-            dimmerKeys.add(key);
+          if (control.type === "beam") {
+            // Beams can share a parameter, which needs only one slider.
+            if (beamKeys.has(key)) return [];
+            beamKeys.add(key);
           }
           const { minimum, maximum } = parameters[ref.id] ?? {};
-          const [defaultMin, defaultMax] = DEFAULT_RANGES[type];
-          const max = typeof maximum === "number" ? maximum : defaultMax;
+          const min = typeof minimum === "number" ? minimum : range[0];
+          const max = typeof maximum === "number" ? maximum : range[1];
           return [
             {
               id: `${nodeId}-${index}-${key}`,
               key,
               nodeCodexId: node.codexId,
-              min: typeof minimum === "number" ? minimum : defaultMin,
+              min,
               max,
-              // A beam starts out lit, so that it can be seen.
-              initial: isBeam ? max : 0,
+              initial:
+                start === undefined ? 0 : MathUtils.clamp(start, min, max),
               drivenByDmx: dmxStates?.[key] !== undefined,
             },
           ];
-        });
-      }),
+        }),
+      ),
     );
   }, [nodes, parameters, controlGroups, dmxStates]);
 
@@ -418,10 +437,18 @@ export const Structure3DViewport = ({
         control.target.type === "parameter"
           ? (values[parameterKey(control.target.parameter)] ?? 0)
           : 0,
-      beamBrightness: (control) =>
-        beamDimmers({ parameters, controlGroups }, control.target)
-          .map((ref) => MathUtils.clamp(values[parameterKey(ref)] ?? 0, 0, 1))
-          .reduce((product, value) => product * value, 1),
+      beamLight: (control) => {
+        const { dimmers, angle } = beamParameters(
+          { parameters, controlGroups },
+          control.target,
+        );
+        return {
+          brightness: dimmers
+            .map((ref) => MathUtils.clamp(values[parameterKey(ref)] ?? 0, 0, 1))
+            .reduce((product, value) => product * value, 1),
+          angle: angle && values[parameterKey(angle)],
+        };
+      },
       model: (node) => {
         const gltf = node.visual && gltfs.get(node.visual.resource);
         const model =
