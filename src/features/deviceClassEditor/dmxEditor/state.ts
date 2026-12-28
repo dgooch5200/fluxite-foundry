@@ -27,8 +27,7 @@ import {
 } from "../state";
 import { newEntityId, selectWithIds } from "app/stateUtils";
 import {
-  updateAppRuntimeState,
-  useAppRuntimeStore,
+  useAppPersistentStore,
   useLibraryStore,
   useAuthoringLocale,
 } from "app/store";
@@ -39,6 +38,7 @@ import {
 } from "../stateTransformations";
 import { resolveClassRef } from "../classResolution";
 import { EffectiveEnumChoice, getEffectiveEnumChoices } from "./mappingUtils";
+import { formatSlotNumbers, MAX_SLOT_NUMBER } from "./slotNumbers";
 import { localize } from "features/localizations/localize";
 import { ItemEditor } from "utils/utils";
 import {
@@ -47,6 +47,11 @@ import {
   nextModeCodexId,
   resolveDmxSerializerId,
 } from "./modes";
+import {
+  updateEditorRuntimeState,
+  useEditorRuntimeField,
+  useEditorTabDmxSerializer,
+} from "../runtimeState";
 
 const UNDO = {
   addMode: msg({
@@ -158,9 +163,7 @@ export function useDmxModes(): DmxMode[] {
  * document has no serializers.
  */
 export function useTabDmxSerializerId(tabId: string): EntityId | undefined {
-  const selectedId = useAppRuntimeStore(
-    (state) => state.dmxEditorSerializers[tabId],
-  );
+  const selectedId = useEditorTabDmxSerializer(useCurrentEditorId(), tabId);
   return useCurrentEditorPart((editor) =>
     resolveDmxSerializerId(editor.dmxSerializers, selectedId),
   );
@@ -193,11 +196,14 @@ export function useDmxSerializer(): DmxSerializer | undefined {
 
 const CHUNK_LABEL = msg({
   id: "deviceClassEditor.dmxChunk.slotLabel",
-  message: "Slot {offsets}",
+  message: "Slot {slots}",
 });
 
 export function dmxChunkLabel(offsets: number[]): string {
-  return i18n._({ ...CHUNK_LABEL, values: { offsets: offsets.join(", ") } });
+  return i18n._({
+    ...CHUNK_LABEL,
+    values: { slots: formatSlotNumbers(offsets) },
+  });
 }
 
 export function useDmxChunkEditors(): ItemEditor[] {
@@ -219,10 +225,7 @@ export function useDmxChunkEditors(): ItemEditor[] {
 /** The DMX test driver built from the document being edited, if it has one. */
 export function useDmxController(): DmxController {
   const editorId = useCurrentEditorId();
-  return useAppRuntimeStore(
-    (state) =>
-      (editorId ? state.dmxControllers[editorId] : undefined) ?? NO_CONTROLLER,
-  );
+  return useEditorRuntimeField(editorId, "dmxController") ?? NO_CONTROLLER;
 }
 
 const NO_CONTROLLER: DmxController = { state: "not-created" };
@@ -474,32 +477,24 @@ function removeConditionAndChildren(dmx: DmxSerializer, conditionId: EntityId) {
 export function changeDmxChunkOffsets(
   serializerId: EntityId,
   chunkId: EntityId,
-  newOffsets: string[],
+  newOffsets: number[],
 ) {
   updateDmxSerializer(serializerId, UNDO.changeOffsets, (dmx) => {
     const chunk = dmx.chunks[chunkId];
     if (!chunk) return;
 
-    try {
-      const newOffsetsInt = newOffsets.map((o) => parseInt(o));
-      for (const offset of newOffsetsInt) {
-        if (offset < 0 || offset >= 512) {
-          throw new Error("Invalid offset");
-        }
+    const valid = newOffsets.every(
+      (offset) =>
+        Number.isInteger(offset) &&
+        offset >= 0 &&
+        offset < MAX_SLOT_NUMBER &&
+        !Object.entries(dmx.chunks).some(
+          ([id, other]) => id !== chunkId && other.offsets.includes(offset),
+        ),
+    );
+    if (!valid) return;
 
-        for (const [curChunkId, curChunk] of Object.entries(dmx.chunks)) {
-          if (curChunkId !== chunkId && curChunk.offsets.includes(offset)) {
-            throw new Error("Offset already in use");
-          }
-        }
-      }
-
-      chunk.offsets = [...new Set(newOffsetsInt)];
-    } catch (e) {
-      // TODO user feedback
-      console.log(`Error adding DMX chunk: ${e}`);
-      return;
-    }
+    chunk.offsets = [...new Set(newOffsets)];
   });
 }
 
@@ -706,10 +701,14 @@ export function removeCondition(serializerId: EntityId, conditionId: EntityId) {
 // Write - Modes
 // ---------------------------------------------------------------------------
 
-/** Selects the serializer that a DMX editor tab is editing. */
-export function selectTabDmxSerializer(tabId: string, serializerId: EntityId) {
-  updateAppRuntimeState((state) => {
-    state.dmxEditorSerializers[tabId] = serializerId;
+/** Selects the serializer that a DMX editor tab of a document is editing. */
+export function selectTabDmxSerializer(
+  documentId: EntityId,
+  tabId: string,
+  serializerId: EntityId,
+) {
+  updateEditorRuntimeState(documentId, (state) => {
+    (state.dmxEditorTabSerializers ??= {})[tabId] = serializerId;
   });
 }
 
@@ -763,7 +762,9 @@ function addDmxSerializer(
     }
   });
 
-  if (added && tabId !== undefined) {
-    selectTabDmxSerializer(tabId, id);
+  const documentId =
+    useAppPersistentStore.getState().session.selectedDocumentId;
+  if (added && tabId !== undefined && documentId !== undefined) {
+    selectTabDmxSerializer(documentId, tabId, id);
   }
 }

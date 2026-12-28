@@ -1,7 +1,7 @@
 /**
  * @jest-environment happy-dom
  */
-import { render, renderHook, screen, within } from "test/render";
+import { act, render, renderHook, screen, within } from "test/render";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi, beforeEach } from "vitest";
 import { DriverParamValue } from "@cpwg-community/delver";
@@ -16,6 +16,7 @@ import {
 import { updateAppPersistentState, useAppRuntimeStore } from "app/store";
 import { createEmptyDeviceClassEditor, resetAllStores } from "test/utils";
 import { addDmxMode, MappableParameter } from "../dmxEditor/state";
+import { editorRuntimeField, forgetClosedEditors } from "../runtimeState";
 import { DmxController } from "./DmxController";
 import { useDmxParamStates } from "./state";
 
@@ -439,6 +440,15 @@ test("Keeps sharing its parameter states while another of its tabs is open", () 
   expect(result.current).toBeUndefined();
 });
 
+test("Leaves no runtime state behind when its document closes", () => {
+  const { unmount } = setUpController([PAN]);
+
+  act(() => forgetClosedEditors({}));
+  unmount();
+
+  expect(useAppRuntimeStore.getState().deviceClassEditors).toEqual({});
+});
+
 describe("modes", () => {
   const EDITOR_ID = EntityId("test-editor-id");
   const modeSelect = () => screen.getByRole("combobox", { name: "Mode" });
@@ -452,7 +462,11 @@ describe("modes", () => {
   });
 
   function controllerSelection(): EntityId | undefined {
-    return useAppRuntimeStore.getState().dmxControllerSerializers[EDITOR_ID];
+    return editorRuntimeField(
+      useAppRuntimeStore.getState(),
+      EDITOR_ID,
+      "dmxControllerSerializer",
+    );
   }
 
   test("is built from the first mode until another is selected", () => {
@@ -463,7 +477,13 @@ describe("modes", () => {
 
   test("selects the mode to build the controller from", async () => {
     const { user } = setUpController([]);
-    const editedModes = useAppRuntimeStore.getState().dmxEditorSerializers;
+    const editedModes = () =>
+      editorRuntimeField(
+        useAppRuntimeStore.getState(),
+        EDITOR_ID,
+        "dmxEditorTabSerializers",
+      );
+    const before = editedModes();
 
     await user.click(modeSelect());
     await user.click(screen.getByRole("option", { name: "mode-2" }));
@@ -471,9 +491,7 @@ describe("modes", () => {
     expect(modeSelect()).toHaveTextContent("mode-2");
     expect(controllerSelection()).toBeDefined();
     // The DMX editor goes on editing the mode it was editing.
-    expect(useAppRuntimeStore.getState().dmxEditorSerializers).toBe(
-      editedModes,
-    );
+    expect(editedModes()).toBe(before);
   });
 
   test("can switch modes while the selected one cannot be built", async () => {

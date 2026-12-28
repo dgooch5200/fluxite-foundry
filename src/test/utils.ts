@@ -72,12 +72,8 @@ function watchLocalizationIntegrity() {
 export function resetAppRuntimeStore() {
   useAppRuntimeStore.setState(
     {
-      dmxControllers: {},
-      dmxParamStates: {},
-      dmxEditorSerializers: {},
-      dmxControllerSerializers: {},
-      sacnOutput: { settings: {} },
-      dmxControllerLayouts: {},
+      deviceClassEditors: {},
+      sacnOutput: {},
       libraries: loadDefaultLibraries(),
       systemDarkModePreference: false,
       history: {},

@@ -1,8 +1,13 @@
 import { DriverParamState } from "@cpwg-community/delver";
 import { EntityId } from "app/persistentState";
 import { DmxControllerLayout } from "app/runtimeState";
-import { updateAppRuntimeState, useAppRuntimeStore } from "app/store";
+import { useAppRuntimeStore } from "app/store";
 import { resolveDmxSerializerId } from "../dmxEditor/modes";
+import {
+  editorRuntimeField,
+  updateEditorRuntimeState,
+  useEditorRuntimeField,
+} from "../runtimeState";
 import { useCurrentEditorId, useCurrentEditorPart } from "../state";
 import { paramStatesByRef } from "./parameterValues";
 
@@ -11,10 +16,9 @@ export const DEFAULT_DMX_CONTROLLER_LAYOUT: DmxControllerLayout = "horizontal";
 export function useDmxControllerLayout(
   documentId: EntityId | undefined,
 ): DmxControllerLayout {
-  return useAppRuntimeStore(
-    (state) =>
-      (documentId && state.dmxControllerLayouts[documentId]) ||
-      DEFAULT_DMX_CONTROLLER_LAYOUT,
+  return (
+    useEditorRuntimeField(documentId, "dmxControllerLayout") ??
+    DEFAULT_DMX_CONTROLLER_LAYOUT
   );
 }
 
@@ -22,28 +26,23 @@ export function setDmxControllerLayout(
   documentId: EntityId,
   layout: DmxControllerLayout,
 ) {
-  updateAppRuntimeState((state) => {
-    state.dmxControllerLayouts[documentId] = layout;
+  updateEditorRuntimeState(documentId, (state) => {
+    state.dmxControllerLayout = layout;
   });
 }
 
 export function useDmxParamStates():
   | Record<string, DriverParamState>
   | undefined {
-  const documentId = useCurrentEditorId();
-  return useAppRuntimeStore((state) =>
-    documentId ? state.dmxParamStates[documentId] : undefined,
-  );
+  return useEditorRuntimeField(useCurrentEditorId(), "dmxParamStates");
 }
 
 export function setDmxParamStates(
   documentId: EntityId,
   paramStates: DriverParamState[],
 ) {
-  updateAppRuntimeState((state) => {
-    state.dmxParamStates[documentId] = Object.fromEntries(
-      paramStatesByRef(paramStates),
-    );
+  updateEditorRuntimeState(documentId, (state) => {
+    state.dmxParamStates = Object.fromEntries(paramStatesByRef(paramStates));
   });
 }
 
@@ -51,10 +50,12 @@ export function updateDmxParamStates(
   documentId: EntityId,
   updates: DriverParamState[],
 ) {
-  updateAppRuntimeState((state) => {
-    const paramStates = state.dmxParamStates[documentId];
-    if (paramStates) {
-      Object.assign(paramStates, Object.fromEntries(paramStatesByRef(updates)));
+  updateEditorRuntimeState(documentId, (state) => {
+    if (state.dmxParamStates) {
+      Object.assign(
+        state.dmxParamStates,
+        Object.fromEntries(paramStatesByRef(updates)),
+      );
     }
   });
 }
@@ -80,9 +81,19 @@ export function hideDmxParamStates(documentId: EntityId) {
     return;
   }
   controllersOnScreen.delete(documentId);
-  updateAppRuntimeState((state) => {
-    delete state.dmxParamStates[documentId];
-  });
+  // Closing a document has already dropped its runtime state, and an update would
+  // bring it back.
+  if (
+    editorRuntimeField(
+      useAppRuntimeStore.getState(),
+      documentId,
+      "dmxParamStates",
+    )
+  ) {
+    updateEditorRuntimeState(documentId, (state) => {
+      delete state.dmxParamStates;
+    });
+  }
 }
 
 /**
@@ -91,8 +102,9 @@ export function hideDmxParamStates(documentId: EntityId) {
  */
 export function useControllerDmxSerializerId(): EntityId | undefined {
   const documentId = useCurrentEditorId();
-  const selectedId = useAppRuntimeStore((state) =>
-    documentId ? state.dmxControllerSerializers[documentId] : undefined,
+  const selectedId = useEditorRuntimeField(
+    documentId,
+    "dmxControllerSerializer",
   );
   return useCurrentEditorPart((editor) =>
     resolveDmxSerializerId(editor.dmxSerializers, selectedId),
@@ -104,7 +116,7 @@ export function selectControllerDmxSerializer(
   documentId: EntityId,
   serializerId: EntityId,
 ) {
-  updateAppRuntimeState((state) => {
-    state.dmxControllerSerializers[documentId] = serializerId;
+  updateEditorRuntimeState(documentId, (state) => {
+    state.dmxControllerSerializer = serializerId;
   });
 }
