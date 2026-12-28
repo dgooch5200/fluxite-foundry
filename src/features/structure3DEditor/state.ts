@@ -54,6 +54,7 @@ import {
   updateResourceAsset,
 } from "features/deviceClassEditor/resourcesEditor/state";
 import { useParameters } from "features/deviceClassEditor/parametersEditor/state";
+import { controlGroupLocations } from "features/deviceClassEditor/referenceResolution";
 import {
   MODEL_RESOURCE_CLASS,
   parameterUnitName,
@@ -120,6 +121,15 @@ export interface ControlParameterOption {
   ref: ParameterReference;
   label: string;
   unit?: FCUnitName;
+}
+
+export interface ControlGroupOption {
+  id: EntityId;
+  structureCodexId: CodexId;
+  /** The group's position, such as "2", or "2.1" when nested. */
+  number: string;
+  /** Empty for a group without one. */
+  name: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -201,6 +211,43 @@ export function useControlParameterOptions(): ControlParameterOption[] {
       }));
     });
   }, [parameters, libraries, deviceLibrary, store]);
+}
+
+export function useControlGroupOptions(): ControlGroupOption[] {
+  const controlGroupsStructures = useCurrentEditorPart(
+    (editor) => editor.controlGroupsStructures,
+  );
+  const controlGroups = useCurrentEditorPart((editor) => editor.controlGroups);
+  const localizations = useCurrentEditorPart((editor) => editor.localizations);
+  const locale = useAuthoringLocale();
+  const sourceLocale = useSourceLocale();
+
+  return useMemo(() => {
+    if (!controlGroupsStructures || !controlGroups || !localizations) {
+      return [];
+    }
+
+    return controlGroupLocations({
+      controlGroupsStructures,
+      controlGroups,
+    }).map(({ id, structureCodexId, indices }) => {
+      const nameKey = controlGroups[id]?.localized.name;
+      return {
+        id,
+        structureCodexId,
+        number: indices.map((index) => index + 1).join("."),
+        name: nameKey
+          ? localize(localizations, nameKey, locale, sourceLocale).value
+          : "",
+      };
+    });
+  }, [
+    controlGroupsStructures,
+    controlGroups,
+    localizations,
+    locale,
+    sourceLocale,
+  ]);
 }
 
 export function useStructure3DIssues(): Record<EntityId, Structure3DIssue[]> {

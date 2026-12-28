@@ -12,6 +12,11 @@ import { getCurrentEditor, updateCurrentEditor } from "../state";
 import { exportDeviceClass } from "../export";
 import { deleteParameter } from "../parametersEditor/state";
 import { deleteCommand } from "../commandsEditor/state";
+import {
+  addStructureWithRoot,
+  control,
+  ROOT,
+} from "features/structure3DEditor/testFixtures";
 import { ControlGroupsEditor } from "./ControlGroupsEditor";
 
 const DIMMER = EntityId("dimmer-id");
@@ -168,6 +173,28 @@ describe("ControlGroupsEditor", () => {
     });
     expect(Object.keys(currentEditor().controlGroups)).toHaveLength(1);
     expect(Object.keys(currentEditor().localizations)).toEqual(stringsBefore);
+  });
+
+  it("takes a deleted group out of the 3D controls it drove", async () => {
+    const user = await renderWithGroups(2);
+    const [first, second] = Object.keys(currentEditor().controlGroups).map(
+      (id) => EntityId(id),
+    );
+    addStructureWithRoot({
+      controls: [
+        control("beam", {
+          type: "controlGroups",
+          controlGroups: [first, second],
+        }),
+      ],
+    });
+
+    await user.click(screen.getByRole("button", { name: "Delete Group 1" }));
+
+    expect(currentEditor().structure3DNodes[ROOT].controls[0].target).toEqual({
+      type: "controlGroups",
+      controlGroups: [second],
+    });
   });
 
   it("deletes a structure with everything in it", async () => {

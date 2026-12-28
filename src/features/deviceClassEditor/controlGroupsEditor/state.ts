@@ -312,4 +312,13 @@ function removeGroups(editor: DeviceClassDocument, ids: EntityId[]) {
   for (const id of ids) {
     delete editor.controlGroups[id];
   }
+  for (const { controls } of Object.values(editor.structure3DNodes)) {
+    for (const { target } of controls) {
+      if (target.type === "controlGroups") {
+        target.controlGroups = target.controlGroups.filter(
+          (id) => !ids.includes(id),
+        );
+      }
+    }
+  }
 }

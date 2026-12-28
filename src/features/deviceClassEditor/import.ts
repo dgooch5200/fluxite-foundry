@@ -34,6 +34,7 @@ import {
   parameterReferenceFromString,
   paramExclusionsToEditor,
   resolveCommandId,
+  resolveControlGroupId,
   toEditorParameterReference,
 } from "./referenceResolution";
 import {
@@ -193,9 +194,8 @@ export function getImportedDeviceClassEditor(
   importParameters(codexClass, editor, deviceLibraryIndex, locKeys);
   importResources(codexClass, editor, deviceLibraryIndex);
   importCommands(codexClass, editor, deviceLibraryIndex, locKeys);
-  importStructure3D(codexClass, editor, locKeys);
-
   importControlGroups(codexClass, editor, locKeys);
+  importStructure3D(codexClass, editor, locKeys);
   importDmxSerializers(codexClass, editor);
 
   return editor;
@@ -568,7 +568,12 @@ function importControlTarget(
   { parameter, controlGroups }: z.infer<typeof ImportedControlSchema>,
 ): Structure3DControlTarget {
   if (parameter === undefined && controlGroups) {
-    return { type: "controlGroups", controlGroups };
+    return {
+      type: "controlGroups",
+      controlGroups: controlGroups.map((path) =>
+        resolveControlGroupId(editor, path),
+      ),
+    };
   }
 
   // A control naming neither keeps its type and axes as a broken parameter

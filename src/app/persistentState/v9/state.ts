@@ -711,8 +711,7 @@ export const Structure3DControlTargetSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("controlGroups"),
-    // e.g. "control-groups?/groups/0/groups/1"
-    controlGroups: z.array(z.string()),
+    controlGroups: z.array(EntityIdSchema),
   }),
 ]);
 

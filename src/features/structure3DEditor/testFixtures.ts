@@ -1,6 +1,7 @@
 import { BufferGeometry, Float32BufferAttribute } from "three";
 import {
   CodexId,
+  ControlGroup,
   EntityId,
   Structure3DControl,
   Structure3DNode,
@@ -55,6 +56,30 @@ export function addMotionResource(
       access: ["read"],
       lifetime: "static",
     };
+  });
+}
+
+/** Adds a "control-groups" structure whose outer groups are the given IDs. */
+export function addControlGroups(
+  rootGroups: EntityId[],
+  groups: Record<string, Partial<ControlGroup>>,
+) {
+  updateCurrentEditor(testUndoLabel("Add control groups"), (editor) => {
+    editor.controlGroupsStructures[EntityId("control-groups-structure")] = {
+      codexId: CodexId("control-groups"),
+      access: ["read"],
+      lifetime: "static",
+      groups: rootGroups,
+    };
+    for (const [id, group] of Object.entries(groups)) {
+      editor.controlGroups[EntityId(id)] = {
+        groups: [],
+        parameters: [],
+        commands: [],
+        localized: {},
+        ...group,
+      };
+    }
   });
 }
 

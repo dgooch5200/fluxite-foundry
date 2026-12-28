@@ -112,6 +112,79 @@ export function resolveCommandId(
   return codexToId(editor.commands).get(codexId) ?? codexIdAsEntityId(codexId);
 }
 
+// --- Control group references ---------------------------------------------
+
+export interface ControlGroupLocation {
+  id: EntityId;
+  structureCodexId: CodexId;
+  /** The group's index at each level, outermost first. */
+  indices: number[];
+}
+
+// Every group of every control groups structure, each before those nested in it.
+export function controlGroupLocations(
+  editor: Pick<
+    DeviceClassDocument,
+    "controlGroupsStructures" | "controlGroups"
+  >,
+): ControlGroupLocation[] {
+  const locate = (
+    ids: EntityId[],
+    structureCodexId: CodexId,
+    parentIndices: number[],
+  ): ControlGroupLocation[] =>
+    ids.flatMap((id, index) => {
+      const indices = [...parentIndices, index];
+      return [
+        { id, structureCodexId, indices },
+        ...locate(
+          editor.controlGroups[id]?.groups ?? [],
+          structureCodexId,
+          indices,
+        ),
+      ];
+    });
+
+  return Object.values(editor.controlGroupsStructures).flatMap(
+    ({ codexId, groups }) => locate(groups, codexId, []),
+  );
+}
+
+// As Fluxite Codex writes it, e.g. "control-groups?/groups/0/groups/1".
+function controlGroupPath(location: ControlGroupLocation): string {
+  const pointer = location.indices.map((index) => `/groups/${index}`).join("");
+  return `${location.structureCodexId}?${pointer}`;
+}
+
+// The group's current path. A reference that no longer resolves falls back to
+// the raw entity ID.
+export function controlGroupCurrentPath(
+  editor: Pick<
+    DeviceClassDocument,
+    "controlGroupsStructures" | "controlGroups"
+  >,
+  id: EntityId,
+): string {
+  const location = controlGroupLocations(editor).find(
+    (location) => location.id === id,
+  );
+  return location ? controlGroupPath(location) : entityIdAsCodexId(id);
+}
+
+export function resolveControlGroupId(
+  editor: Pick<
+    DeviceClassDocument,
+    "controlGroupsStructures" | "controlGroups"
+  >,
+  path: string,
+): EntityId {
+  return (
+    controlGroupLocations(editor).find(
+      (location) => controlGroupPath(location) === path,
+    )?.id ?? codexIdAsEntityId(path)
+  );
+}
+
 // --- Class references -----------------------------------------------------
 
 // The codexId a class reference resolves to. An imported reference carries the

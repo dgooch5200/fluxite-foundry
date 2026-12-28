@@ -23,6 +23,11 @@ export interface Structure3DIssue {
   message: MessageDescriptor;
 }
 
+export const CONTROL_GROUP_MISSING = msg({
+  id: "deviceClassEditor.structure3D.issue.controlGroupMissing",
+  message: "The device class has no such control group",
+});
+
 const ISSUES = {
   parameterMissing: msg({
     id: "deviceClassEditor.structure3D.issue.parameterMissing",
@@ -112,6 +117,9 @@ export function validateStructure3D(
       if (target.type === "controlGroups") {
         if (target.controlGroups.length === 0) {
           issues.push({ field, message: ISSUES.noControlGroups });
+        }
+        if (target.controlGroups.some((id) => !editor.controlGroups[id])) {
+          issues.push({ field, message: CONTROL_GROUP_MISSING });
         }
         return;
       }

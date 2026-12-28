@@ -8,6 +8,7 @@ import {
 } from "test/utils";
 import { validateStructure3D } from "./validation";
 import {
+  addControlGroups,
   addMotionParameters,
   addMotionResource,
   addStructureWithRoot,
@@ -39,6 +40,7 @@ describe("validateStructure3D", () => {
   });
 
   it("finds nothing wrong with controls and a model that fit", () => {
+    addControlGroups([EntityId("group")], { group: {} });
     addStructureWithRoot({
       controls: [
         control("rotate", { type: "parameter", parameter: { id: PAN } }),
@@ -46,7 +48,7 @@ describe("validateStructure3D", () => {
         control("beam", { type: "parameter", parameter: { id: PAN } }),
         control("rotate", {
           type: "controlGroups",
-          controlGroups: ["control-groups?/groups/0"],
+          controlGroups: [EntityId("group")],
         }),
       ],
       visual: { quality: "high", resource: MODEL },
@@ -97,6 +99,24 @@ describe("validateStructure3D", () => {
 
     expect(issueIds()).toEqual({
       [ROOT]: ["control.0 deviceClassEditor.structure3D.issue.noControlGroups"],
+    });
+  });
+
+  it("reports a control group that doesn't exist", () => {
+    addControlGroups([EntityId("group")], { group: {} });
+    addStructureWithRoot({
+      controls: [
+        control("beam", {
+          type: "controlGroups",
+          controlGroups: [EntityId("group"), EntityId("deleted")],
+        }),
+      ],
+    });
+
+    expect(issueIds()).toEqual({
+      [ROOT]: [
+        "control.0 deviceClassEditor.structure3D.issue.controlGroupMissing",
+      ],
     });
   });
 

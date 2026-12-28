@@ -170,6 +170,32 @@
     ],
     "translation": "{parameter} on {node}"
   },
+  "deviceClassEditor.structure3DNodeEditor.controlGroup": {
+    "message": "{structure}: Group {number}",
+    "placeholders": {},
+    "comments": [
+      "{number} is the group's position in the structure, such as 2, or 2.1 when nested."
+    ],
+    "origin": [
+      [
+        "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": "{structure}: Group {number}"
+  },
+  "deviceClassEditor.structure3DNodeEditor.namedControlGroup": {
+    "message": "{structure}: Group {number} ({name})",
+    "placeholders": {},
+    "comments": [
+      "{number} is the group's position in the structure, such as 2, or 2.1 when nested."
+    ],
+    "origin": [
+      [
+        "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": "{structure}: Group {number} ({name})"
+  },
   "deviceClassEditor.dmxDisplay.activeSlot": {
     "message": "{value} (sequence)",
     "placeholders": {},
@@ -791,6 +817,17 @@
       ]
     ],
     "translation": "Add Control"
+  },
+  "deviceClassEditor.structure3DNodeEditor.addControlGroup": {
+    "message": "Add Control Group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": "Add Control Group"
   },
   "deviceClassEditor.controlGroups.undo.addGroup": {
     "message": "Add Control Group",
@@ -2126,17 +2163,6 @@
     ],
     "translation": "Control group"
   },
-  "deviceClassEditor.structure3DNodeEditor.controlGroupPath": {
-    "message": "Control group {number}",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/features/structure3DEditor/NodeEditor.tsx"
-      ]
-    ],
-    "translation": "Control group {number}"
-  },
   "deviceClassEditor.structure3DNodeEditor.drivenByControlGroups": {
     "message": "Control Groups",
     "placeholders": {},
@@ -2246,6 +2272,17 @@
       ]
     ],
     "translation": "Couldn't import the model: {reason}"
+  },
+  "deviceClassEditor.structure3DNodeEditor.noControlGroupsToAdd": {
+    "message": "Create a group in the Control Groups tab first.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": "Create a group in the Control Groups tab first."
   },
   "itemClasses.commandClasses.newDialog.description": {
     "message": "Create a new command class by providing an ID and a name",
@@ -5406,17 +5443,6 @@
     ],
     "translation": "New Command Class"
   },
-  "deviceClassEditor.structure3DNodeEditor.newControlGroupPath": {
-    "message": "New control group",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/features/structure3DEditor/NodeEditor.tsx"
-      ]
-    ],
-    "translation": "New control group"
-  },
   "deviceClassEditor.newParameter.dialogTitle": {
     "message": "New Parameter",
     "placeholders": {},
@@ -6254,17 +6280,6 @@
       ]
     ],
     "translation": "Remove Control"
-  },
-  "deviceClassEditor.structure3DNodeEditor.removeControlGroupPath": {
-    "message": "Remove control group {number}",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/features/structure3DEditor/NodeEditor.tsx"
-      ]
-    ],
-    "translation": "Remove control group {number}"
   },
   "tagInput.removeItem": {
     "message": "Remove item",
@@ -7520,6 +7535,17 @@
     ],
     "translation": "The device class has no such command"
   },
+  "deviceClassEditor.structure3D.issue.controlGroupMissing": {
+    "message": "The device class has no such control group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/structure3DEditor/validation.ts"
+      ]
+    ],
+    "translation": "The device class has no such control group"
+  },
   "deviceClassEditor.controlGroups.parameterMissing": {
     "message": "The device class has no such parameter",
     "placeholders": {},
@@ -8361,17 +8387,6 @@
       ]
     ],
     "translation": "Write"
-  },
-  "deviceClassEditor.structure3DNodeEditor.invalidControlGroupPath": {
-    "message": "Write a path into a control groups structure, like control-groups?/groups/0",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/features/structure3DEditor/NodeEditor.tsx"
-      ]
-    ],
-    "translation": "Write a path into a control groups structure, like control-groups?/groups/0"
   },
   "deviceClassEditor.commandEditor.required.yes": {
     "message": "Yes",

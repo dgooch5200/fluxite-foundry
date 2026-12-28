@@ -9,7 +9,6 @@ import {
   PlusIcon,
   Trash2Icon,
   TriangleAlertIcon,
-  XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Matrix4 } from "three";
@@ -33,16 +32,14 @@ import { FieldSet } from "components/FieldSet";
 import { LabeledIconButton } from "components/LabeledIconButton";
 import { NumberInput } from "components/NumberInput";
 import { RenderError } from "components/RenderError";
+import { TagSelector } from "components/TagSelector";
 import { ValidatedInput } from "components/ValidatedInput";
 import { SelectField } from "components/EditorFields/SelectField";
 import { Button } from "components/scn-ui/Button";
 import { Item, ItemGroup } from "components/scn-ui/Item";
 import { Label } from "components/scn-ui/Label";
 import { ToggleGroup, ToggleGroupItem } from "components/scn-ui/ToggleGroup";
-import {
-  InputValidationResult,
-  validateNewItemId,
-} from "utils/inputValidation";
+import { validateNewItemId } from "utils/inputValidation";
 import {
   assignOrDelete,
   errorMessage,
@@ -50,6 +47,7 @@ import {
   wrapDegrees,
 } from "utils/utils";
 import {
+  codexIdAsEntityId,
   entityIdAsCodexId,
   resourceCurrentCodexId,
 } from "features/deviceClassEditor/referenceResolution";
@@ -60,6 +58,7 @@ import {
   importGltfModel,
   modifyStructure3DNode,
   modifyStructure3DNodeLocalizedValue,
+  useControlGroupOptions,
   useControlParameterOptions,
   useResources,
   useStructure3DNode,
@@ -67,6 +66,7 @@ import {
   useStructure3DSiblingCodexIds,
 } from "./state";
 import {
+  CONTROL_GROUP_MISSING,
   isCompatibleUnit,
   isModelResource,
   Structure3DIssue,
@@ -102,22 +102,25 @@ const MESSAGES = {
     id: "deviceClassEditor.structure3DNodeEditor.removeControl",
     message: "Remove Control",
   }),
-  controlGroupPath: msg({
-    id: "deviceClassEditor.structure3DNodeEditor.controlGroupPath",
-    message: "Control group {number}",
+  controlGroup: msg({
+    id: "deviceClassEditor.structure3DNodeEditor.controlGroup",
+    comment:
+      "{number} is the group's position in the structure, such as 2, or 2.1 when nested.",
+    message: "{structure}: Group {number}",
   }),
-  newControlGroupPath: msg({
-    id: "deviceClassEditor.structure3DNodeEditor.newControlGroupPath",
-    message: "New control group",
+  namedControlGroup: msg({
+    id: "deviceClassEditor.structure3DNodeEditor.namedControlGroup",
+    comment:
+      "{number} is the group's position in the structure, such as 2, or 2.1 when nested.",
+    message: "{structure}: Group {number} ({name})",
   }),
-  removeControlGroupPath: msg({
-    id: "deviceClassEditor.structure3DNodeEditor.removeControlGroupPath",
-    message: "Remove control group {number}",
+  addControlGroup: msg({
+    id: "deviceClassEditor.structure3DNodeEditor.addControlGroup",
+    message: "Add Control Group",
   }),
-  invalidControlGroupPath: msg({
-    id: "deviceClassEditor.structure3DNodeEditor.invalidControlGroupPath",
-    message:
-      "Write a path into a control groups structure, like control-groups?/groups/0",
+  noControlGroupsToAdd: msg({
+    id: "deviceClassEditor.structure3DNodeEditor.noControlGroupsToAdd",
+    message: "Create a group in the Control Groups tab first.",
   }),
   defaultScene: msg({
     id: "deviceClassEditor.structure3DNodeEditor.defaultScene",
@@ -142,9 +145,6 @@ const MESSAGES = {
 const NONE = "<none>";
 
 const AXES = Object.values(structure3DAxes);
-
-// From the structure-3d schema
-const CONTROL_GROUP_PATH = /^[^?]+\?(\/groups\/\d+)+?$/;
 
 interface Props {
   id: EntityId;
@@ -664,13 +664,10 @@ const ControlItem = ({
             </Label>
             <ControlGroupsField
               aria-labelledby={`${idPrefix}-controlGroups`}
-              paths={target.controlGroups}
-              onChange={(paths) =>
+              selected={target.controlGroups}
+              onChange={(controlGroups) =>
                 onChange((draft) => {
-                  draft.target = {
-                    type: "controlGroups",
-                    controlGroups: paths,
-                  };
+                  draft.target = { type: "controlGroups", controlGroups };
                 })
               }
             />
@@ -740,68 +737,57 @@ const ParameterSelect = ({
 
 interface ControlGroupsFieldProps {
   "aria-labelledby": string;
-  paths: string[];
-  onChange: (paths: string[]) => void;
+  selected: EntityId[];
+  onChange: (ids: EntityId[]) => void;
 }
 
+/** Keeps a chosen group listed even when it doesn't exist. */
 const ControlGroupsField = ({
   "aria-labelledby": labelledBy,
-  paths,
+  selected,
   onChange,
 }: ControlGroupsFieldProps) => {
   const { _ } = useLingui();
+  const options = useControlGroupOptions().map(
+    ({ id, structureCodexId, number, name }) => ({
+      id,
+      label: _({
+        ...(name ? MESSAGES.namedControlGroup : MESSAGES.controlGroup),
+        values: { structure: structureCodexId, number, name },
+      }),
+    }),
+  );
+
+  const labelOf = (id: EntityId): string =>
+    options.find((option) => option.id === id)?.label ?? entityIdAsCodexId(id);
+  const idOf = (label: string): EntityId =>
+    options.find((option) => option.label === label)?.id ??
+    codexIdAsEntityId(label);
 
   return (
-    <div
-      role="group"
+    <TagSelector
       aria-labelledby={labelledBy}
-      className="flex flex-col gap-2"
-    >
-      {paths.map((path, index) => (
-        <div key={index} className="flex items-center gap-1">
-          <ValidatedInput
-            aria-label={_({
-              ...MESSAGES.controlGroupPath,
-              values: { number: index + 1 },
-            })}
-            value={path}
-            validator={validateControlGroupPath}
-            onConfirm={(newValue) =>
-              newValue !== path &&
-              onChange(paths.map((p, i) => (i === index ? newValue : p)))
-            }
-          />
-          <LabeledIconButton
-            label={_({
-              ...MESSAGES.removeControlGroupPath,
-              values: { number: index + 1 },
-            })}
-            onClick={() => onChange(paths.filter((_p, i) => i !== index))}
-          >
-            <XIcon />
-          </LabeledIconButton>
-        </div>
-      ))}
-      <ValidatedInput
-        // Starts empty again once a path has been added.
-        key={paths.length}
-        aria-label={_(MESSAGES.newControlGroupPath)}
-        placeholder="control-groups?/groups/0"
-        value=""
-        validator={(input) =>
-          input === "" ? { isValid: true } : validateControlGroupPath(input)
-        }
-        onConfirm={(newValue) => newValue && onChange([...paths, newValue])}
-      />
-    </div>
+      values={selected.map(labelOf)}
+      search={(query) => ({
+        options: options
+          .filter(({ label }) =>
+            label.toLowerCase().includes(query.trim().toLowerCase()),
+          )
+          .map(({ label }) => ({ value: label })),
+      })}
+      onValuesChange={(labels) => onChange(labels.map(idOf))}
+      validate={(label) =>
+        options.some((option) => option.label === label)
+          ? undefined
+          : _(CONTROL_GROUP_MISSING)
+      }
+      addLabel={MESSAGES.addControlGroup}
+      emptyMessage={
+        options.length === 0 ? MESSAGES.noControlGroupsToAdd : undefined
+      }
+    />
   );
 };
-
-function validateControlGroupPath(input: string): InputValidationResult {
-  return CONTROL_GROUP_PATH.test(input)
-    ? { isValid: true }
-    : { isValid: false, feedback: MESSAGES.invalidControlGroupPath };
-}
 
 interface ModelFieldsProps {
   id: EntityId;

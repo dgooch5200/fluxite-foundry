@@ -2,6 +2,7 @@ import { describe, test, expect } from "vitest";
 import Ajv2019 from "ajv/dist/2019";
 import { DeviceClass, parseFluxiteCodexDocument } from "@cpwg-community/delver";
 import {
+  CodexId,
   DeviceClassDocument,
   EntityId,
   Structure3DNode,
@@ -171,7 +172,7 @@ describe("structure 3D export", () => {
           {
             type: "linear",
             axis: "x",
-            controlGroups: ["control-groups?/groups/0"],
+            controlGroups: ["no-such-structure?/groups/0"],
           },
           { type: "rotate", axis: "y", parameter: "frame[1]" },
         ],
@@ -184,6 +185,43 @@ describe("structure 3D export", () => {
     );
 
     expect(JSON.parse(JSON.stringify(exported))).toEqual({ nodes });
+  });
+
+  test("follows a control group whose structure is renamed and position changes", () => {
+    const deviceClass = withStructure3DNodes({
+      head: {
+        control: [
+          {
+            type: "beam",
+            axis: "z",
+            controlGroups: ["cells?/groups/1/groups/0"],
+          },
+        ],
+      },
+    });
+    deviceClass.structures!.cells = {
+      type: "Other",
+      value: {
+        library: "org.esta.lib.core",
+        class: "control-groups",
+        access: ["read"],
+        lifetime: "static",
+        default: { groups: [{}, { groups: [{}] }] },
+      },
+    };
+    const editor = importDeviceClass(deviceClass);
+
+    const [structure] = Object.values(editor.controlGroupsStructures);
+    structure.codexId = CodexId("pixels");
+    structure.groups.shift();
+
+    expect(exportedStructure3Ds(exportDeviceClass(editor))).toMatchObject([
+      {
+        nodes: {
+          head: { control: [{ controlGroups: ["pixels?/groups/0/groups/0"] }] },
+        },
+      },
+    ]);
   });
 });
 

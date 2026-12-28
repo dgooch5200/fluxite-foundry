@@ -13,9 +13,11 @@ import { EntityId } from "app/persistentState";
 import { openFile } from "app/openFile";
 import { initUndo, undo } from "app/undo";
 import { NodeEditor } from "./NodeEditor";
+import { setControlGroupName } from "features/deviceClassEditor/controlGroupsEditor/state";
 import { MOTION_LIBRARY } from "features/deviceClassEditor/export";
 import { MODEL_RESOURCE_CLASS } from "./validation";
 import {
+  addControlGroups,
   addStructureWithRoot,
   control,
   ROOT,
@@ -149,6 +151,66 @@ describe("NodeEditor with references an import left empty", () => {
     render(<NodeEditor id={ROOT} issues={[]} />);
 
     expect(screen.getByText("Controls")).toBeInTheDocument();
+  });
+});
+
+describe("NodeEditor control groups", () => {
+  beforeEach(() => {
+    resetAllStores();
+    createEmptyDeviceClassEditor();
+  });
+
+  const target = () =>
+    currentEditor().structure3DNodes[ROOT].controls[0].target;
+
+  it("picks groups by their position and name", async () => {
+    const user = userEvent.setup();
+    addControlGroups([EntityId("head")], {
+      head: { groups: [EntityId("cell")] },
+      cell: {},
+    });
+    setControlGroupName(EntityId("cell"), "Cell", "en-US");
+    addStructureWithRoot({
+      controls: [
+        control("beam", {
+          type: "controlGroups",
+          controlGroups: [EntityId("head")],
+        }),
+      ],
+    });
+    render(<NodeEditor id={ROOT} issues={[]} />);
+
+    await user.click(screen.getByRole("button", { name: "Add Control Group" }));
+    await user.click(
+      screen.getByRole("option", { name: "control-groups: Group 1.1 (Cell)" }),
+    );
+    await user.keyboard("{Escape}");
+    await user.click(
+      screen.getByRole("button", { name: "Remove control-groups: Group 1" }),
+    );
+
+    expect(target()).toEqual({
+      type: "controlGroups",
+      controlGroups: ["cell"],
+    });
+  });
+
+  it("points out a group that doesn't exist", () => {
+    addStructureWithRoot({
+      controls: [
+        control("beam", {
+          type: "controlGroups",
+          controlGroups: [EntityId("cells?/groups/4")],
+        }),
+      ],
+    });
+    render(<NodeEditor id={ROOT} issues={[]} />);
+
+    expect(
+      screen.getByRole("button", {
+        name: "cells?/groups/4: The device class has no such control group",
+      }),
+    ).toBeInTheDocument();
   });
 });
 

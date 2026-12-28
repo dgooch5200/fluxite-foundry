@@ -170,6 +170,32 @@
     ],
     "translation": ""
   },
+  "deviceClassEditor.structure3DNodeEditor.controlGroup": {
+    "message": "{structure}: Group {number}",
+    "placeholders": {},
+    "comments": [
+      "{number} is the group's position in the structure, such as 2, or 2.1 when nested."
+    ],
+    "origin": [
+      [
+        "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": ""
+  },
+  "deviceClassEditor.structure3DNodeEditor.namedControlGroup": {
+    "message": "{structure}: Group {number} ({name})",
+    "placeholders": {},
+    "comments": [
+      "{number} is the group's position in the structure, such as 2, or 2.1 when nested."
+    ],
+    "origin": [
+      [
+        "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": ""
+  },
   "deviceClassEditor.dmxDisplay.activeSlot": {
     "message": "{value} (sequence)",
     "placeholders": {},
@@ -783,6 +809,17 @@
   },
   "deviceClassEditor.structure3DNodeEditor.addControl": {
     "message": "Add Control",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": ""
+  },
+  "deviceClassEditor.structure3DNodeEditor.addControlGroup": {
+    "message": "Add Control Group",
     "placeholders": {},
     "comments": [],
     "origin": [
@@ -2126,17 +2163,6 @@
     ],
     "translation": ""
   },
-  "deviceClassEditor.structure3DNodeEditor.controlGroupPath": {
-    "message": "Control group {number}",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/features/structure3DEditor/NodeEditor.tsx"
-      ]
-    ],
-    "translation": ""
-  },
   "deviceClassEditor.structure3DNodeEditor.drivenByControlGroups": {
     "message": "Control Groups",
     "placeholders": {},
@@ -2238,6 +2264,17 @@
   },
   "deviceClassEditor.structure3DNodeEditor.importFailed": {
     "message": "Couldn't import the model: {reason}",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": ""
+  },
+  "deviceClassEditor.structure3DNodeEditor.noControlGroupsToAdd": {
+    "message": "Create a group in the Control Groups tab first.",
     "placeholders": {},
     "comments": [],
     "origin": [
@@ -5406,17 +5443,6 @@
     ],
     "translation": ""
   },
-  "deviceClassEditor.structure3DNodeEditor.newControlGroupPath": {
-    "message": "New control group",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/features/structure3DEditor/NodeEditor.tsx"
-      ]
-    ],
-    "translation": ""
-  },
   "deviceClassEditor.newParameter.dialogTitle": {
     "message": "New Parameter",
     "placeholders": {},
@@ -6246,17 +6272,6 @@
   },
   "deviceClassEditor.structure3DNodeEditor.removeControl": {
     "message": "Remove Control",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/features/structure3DEditor/NodeEditor.tsx"
-      ]
-    ],
-    "translation": ""
-  },
-  "deviceClassEditor.structure3DNodeEditor.removeControlGroupPath": {
-    "message": "Remove control group {number}",
     "placeholders": {},
     "comments": [],
     "origin": [
@@ -7520,6 +7535,17 @@
     ],
     "translation": ""
   },
+  "deviceClassEditor.structure3D.issue.controlGroupMissing": {
+    "message": "The device class has no such control group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/structure3DEditor/validation.ts"
+      ]
+    ],
+    "translation": ""
+  },
   "deviceClassEditor.controlGroups.parameterMissing": {
     "message": "The device class has no such parameter",
     "placeholders": {},
@@ -8358,17 +8384,6 @@
     "origin": [
       [
         "src/components/AccessLifetimeFields.tsx"
-      ]
-    ],
-    "translation": ""
-  },
-  "deviceClassEditor.structure3DNodeEditor.invalidControlGroupPath": {
-    "message": "Write a path into a control groups structure, like control-groups?/groups/0",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "src/features/structure3DEditor/NodeEditor.tsx"
       ]
     ],
     "translation": ""

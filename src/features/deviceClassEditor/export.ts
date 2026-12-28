@@ -46,6 +46,7 @@ import {
   entityIdAsCodexId,
   commandExclusionsToCodex,
   commandCurrentCodexId,
+  controlGroupCurrentPath,
   paramExclusionsToCodex,
   parameterCurrentCodexId,
   parameterReferenceString,
@@ -901,7 +902,11 @@ function exportStructure3DControl(
     commonAxis: control.commonAxis,
     ...(target.type === "parameter"
       ? { parameter: parameterReferenceString(editor, target.parameter) }
-      : { controlGroups: target.controlGroups }),
+      : {
+          controlGroups: target.controlGroups.map((id) =>
+            controlGroupCurrentPath(editor, id),
+          ),
+        }),
   };
 }
 

@@ -30,6 +30,7 @@ import { buildLocalizationIndex } from "features/localizations/registry";
 import { LocalizationReference } from "features/localizations/types";
 import { getUniqueItemId } from "utils/utils";
 import { DEVICE_CLASS_LOCALIZATIONS } from "./localizationRegistry";
+import { controlGroupLocations } from "./referenceResolution";
 
 /** The exported name of each of a document's localization keys. */
 export interface ExportKeys {
@@ -180,29 +181,18 @@ function controlGroupName(
   entityId: EntityId,
   field: string,
 ): string | undefined {
-  function find(groups: EntityId[], prefix: string): string | undefined {
-    for (const [index, id] of groups.entries()) {
-      const path = `${prefix}_${index}`;
-      const found =
-        id === entityId
-          ? path
-          : find(document.controlGroups[id]?.groups ?? [], path);
-      if (found) {
-        return found;
-      }
-    }
-    return undefined;
-  }
-
-  for (const { codexId, groups } of Object.values(
-    document.controlGroupsStructures,
-  )) {
-    const path = find(groups, `controlGroup_${codexId}`);
-    if (path) {
-      return `${path}_${field}`;
-    }
-  }
-  return undefined;
+  const location = controlGroupLocations(document).find(
+    ({ id }) => id === entityId,
+  );
+  return (
+    location &&
+    [
+      "controlGroup",
+      location.structureCodexId,
+      ...location.indices,
+      field,
+    ].join("_")
+  );
 }
 
 function enumChoiceName(

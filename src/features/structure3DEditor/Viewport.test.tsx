@@ -65,7 +65,7 @@ describe("Structure3DViewport", () => {
           axis: "y",
           target: {
             type: "controlGroups",
-            controlGroups: ["control-groups?/groups/0"],
+            controlGroups: [EntityId("group")],
           },
         },
       ],
