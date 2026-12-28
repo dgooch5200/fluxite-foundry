@@ -7,6 +7,7 @@ import * as V5 from "./persistentState/v5/state";
 import * as V6 from "./persistentState/v6/state";
 import * as V7 from "./persistentState/v7/state";
 import * as V8 from "./persistentState/v8/state";
+import * as V9 from "./persistentState/v9/state";
 import { migrateV1toV2 } from "./persistentState/v2/migrate";
 import { migrateV2toV3 } from "./persistentState/v3/migrate";
 import { migrateV3toV4 } from "./persistentState/v4/migrate";
@@ -14,6 +15,7 @@ import { migrateV4toV5 } from "./persistentState/v5/migrate";
 import { migrateV5toV6 } from "./persistentState/v6/migrate";
 import { migrateV6toV7 } from "./persistentState/v7/migrate";
 import { migrateV7toV8 } from "./persistentState/v8/migrate";
+import { migrateV8toV9 } from "./persistentState/v9/migrate";
 
 /**
  * What every `persistentState/vN/state.ts` module exports that the chain needs.
@@ -127,6 +129,14 @@ export const MIGRATIONS: readonly Migration[] = [
     migrate: migrateV7toV8,
     description: `
 - Device class documents gain structure3D (optional) and the structure3DNodes table, holding the E1.73-4 structure-3d structure.
+`,
+  }),
+  defineMigration({
+    from: V8,
+    to: V9,
+    migrate: migrateV8toV9,
+    description: `
+- A device class gains a table of Control Groups structures and a table of the groups in them, both starting out empty.
 `,
   }),
 ];

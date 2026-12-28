@@ -129,6 +129,8 @@ function deriveName(
       const codexId = document.structure3DNodes[entityId]?.codexId;
       return codexId ? `node_${codexId}` : undefined;
     }
+    case "controlGroups":
+      return controlGroupName(document, entityId, field);
     case "enumChoices":
       return enumChoiceName(document, entityId, field);
     default:
@@ -169,6 +171,38 @@ function classMemberName(
   return classCodex
     ? `commandClass_${classCodex}_${kind}_${member.codexId}_${field}`
     : undefined;
+}
+
+// A control group has no ID in Fluxite Codex, only a position, so it is named by
+// the indexes that lead to it.
+function controlGroupName(
+  document: DeviceClassDocument,
+  entityId: EntityId,
+  field: string,
+): string | undefined {
+  function find(groups: EntityId[], prefix: string): string | undefined {
+    for (const [index, id] of groups.entries()) {
+      const path = `${prefix}_${index}`;
+      const found =
+        id === entityId
+          ? path
+          : find(document.controlGroups[id]?.groups ?? [], path);
+      if (found) {
+        return found;
+      }
+    }
+    return undefined;
+  }
+
+  for (const { codexId, groups } of Object.values(
+    document.controlGroupsStructures,
+  )) {
+    const path = find(groups, `controlGroup_${codexId}`);
+    if (path) {
+      return `${path}_${field}`;
+    }
+  }
+  return undefined;
 }
 
 function enumChoiceName(

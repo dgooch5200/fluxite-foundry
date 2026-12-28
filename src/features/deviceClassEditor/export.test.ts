@@ -67,6 +67,8 @@ function createMinimalEditor(): DeviceClassDocument {
     enumChoices: {},
     dmxSerializers: {},
     structure3DNodes: {},
+    controlGroupsStructures: {},
+    controlGroups: {},
     localizations: {},
     sourceLocale: "de-DE",
   };

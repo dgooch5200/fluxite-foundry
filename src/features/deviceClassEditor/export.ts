@@ -68,6 +68,19 @@ export function isStructure3D(
   );
 }
 
+const CORE_LIBRARY = "org.esta.lib.core";
+const CONTROL_GROUPS_CLASS = "control-groups";
+
+export function isControlGroups(
+  structure: Structure,
+): structure is Extract<Structure, { type: "Other" }> {
+  return (
+    structure.type === "Other" &&
+    structure.value.library === CORE_LIBRARY &&
+    structure.value.class === CONTROL_GROUPS_CLASS
+  );
+}
+
 function convertParamReference(
   editor: DeviceClassDocument,
   ref: ParameterReference,
@@ -202,6 +215,7 @@ export function exportDeviceClass(editor: DeviceClassDocument): DeviceClass {
   exportResources(editor, codexClass);
   exportCommands(editor, codexClass, keys);
   exportStructure3D(editor, codexClass, keys);
+  exportControlGroups(editor, codexClass, keys);
   exportDmxSerializers(editor, codexClass);
 
   return codexClass;
@@ -755,6 +769,52 @@ function exportCommands(
     }
 
     codexClass.commands[cmd.codexId] = exportedCmd;
+  }
+}
+
+function exportControlGroups(
+  editor: DeviceClassDocument,
+  codexClass: DeviceClass,
+  keys: ExportKeys,
+) {
+  const convertGroups = (ids: EntityId[]): object[] =>
+    ids.map((id) => {
+      const { groups, parameters, commands, localized } =
+        editor.controlGroups[id];
+      return {
+        ...(localized.name ? { "@name": keys.of(localized.name) } : {}),
+        ...(groups.length > 0 ? { groups: convertGroups(groups) } : {}),
+        ...(parameters.length > 0
+          ? {
+              parameters: parameters.map((ref) =>
+                parameterReferenceString(editor, ref),
+              ),
+            }
+          : {}),
+        ...(commands.length > 0
+          ? {
+              commands: commands.map((command) =>
+                commandCurrentCodexId(editor, command),
+              ),
+            }
+          : {}),
+      };
+    });
+
+  for (const structure of Object.values(editor.controlGroupsStructures)) {
+    codexClass.structures ??= {};
+    codexClass.structures[structure.codexId] = {
+      type: "Other",
+      value: {
+        library: CORE_LIBRARY,
+        class: CONTROL_GROUPS_CLASS,
+        access: structure.access,
+        lifetime: structure.lifetime,
+        ...(structure.groups.length > 0
+          ? { default: { groups: convertGroups(structure.groups) } }
+          : {}),
+      },
+    };
   }
 }
 

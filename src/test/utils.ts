@@ -141,6 +141,8 @@ export function createEmptyDeviceClassEditor() {
     enumChoices: {},
     dmxSerializers: {},
     structure3DNodes: {},
+    controlGroupsStructures: {},
+    controlGroups: {},
     localizations: {
       [descriptionKey]: {
         strings: LocalizationDbSchema.parse({ "en-US": "Test description" }),

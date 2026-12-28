@@ -704,6 +704,17 @@
     ],
     "translation": "Add Child Node"
   },
+  "deviceClassEditor.controlGroups.addCommand": {
+    "message": "Add Command",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Add Command"
+  },
   "deviceClassEditor.commands.list.add": {
     "message": "Add Command",
     "placeholders": {},
@@ -780,6 +791,50 @@
       ]
     ],
     "translation": "Add Control"
+  },
+  "deviceClassEditor.controlGroups.undo.addGroup": {
+    "message": "Add Control Group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/state.ts"
+      ]
+    ],
+    "translation": "Add Control Group"
+  },
+  "deviceClassEditor.controlGroups.list.add": {
+    "message": "Add Control Groups",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Add Control Groups"
+  },
+  "deviceClassEditor.controlGroups.undo.addStructure": {
+    "message": "Add Control Groups",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/state.ts"
+      ]
+    ],
+    "translation": "Add Control Groups"
+  },
+  "deviceClassEditor.controlGroups.list.emptyState": {
+    "message": "Add control groups to start editing",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Add control groups to start editing"
   },
   "deviceClassEditor.dmx.undo.addChunk": {
     "message": "Add DMX Chunk",
@@ -880,6 +935,17 @@
     ],
     "translation": "Add Enum Choice"
   },
+  "deviceClassEditor.controlGroups.addGroup": {
+    "message": "Add Group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Add Group"
+  },
   "mediaType.add": {
     "message": "Add media type",
     "placeholders": {},
@@ -901,6 +967,17 @@
       ]
     ],
     "translation": "Add Mode"
+  },
+  "deviceClassEditor.controlGroups.addNestedGroup": {
+    "message": "Add Nested Group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Add Nested Group"
   },
   "navbar.addEditor": {
     "message": "Add New Editor",
@@ -942,6 +1019,17 @@
     "origin": [
       [
         "src/features/deviceClassEditor/parametersEditor/state.ts"
+      ]
+    ],
+    "translation": "Add Parameter"
+  },
+  "deviceClassEditor.controlGroups.addParameter": {
+    "message": "Add Parameter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
       ]
     ],
     "translation": "Add Parameter"
@@ -1586,6 +1674,17 @@
     ],
     "translation": "Change"
   },
+  "deviceClassEditor.controlGroups.undo.changeStructureId": {
+    "message": "Change Control Groups ID",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/state.ts"
+      ]
+    ],
+    "translation": "Change Control Groups ID"
+  },
   "deviceClassEditor.dmx.undo.changeModeId": {
     "message": "Change DMX Mode ID",
     "placeholders": {},
@@ -1939,6 +2038,17 @@
     ],
     "translation": "Commands"
   },
+  "deviceClassEditor.controlGroups.commands": {
+    "message": "Commands",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Commands"
+  },
   "deviceClassEditor.structure3DNodeEditor.commonAxis": {
     "message": "Common Axis",
     "placeholders": {},
@@ -2005,6 +2115,17 @@
     ],
     "translation": "Configure how parameter values map to DMX output values"
   },
+  "localizations.entity.controlGroup": {
+    "message": "Control group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/localizationRegistry.ts"
+      ]
+    ],
+    "translation": "Control group"
+  },
   "deviceClassEditor.structure3DNodeEditor.controlGroupPath": {
     "message": "Control group {number}",
     "placeholders": {},
@@ -2034,6 +2155,17 @@
     "origin": [
       [
         "src/features/structure3DEditor/NodeEditor.tsx"
+      ]
+    ],
+    "translation": "Control Groups"
+  },
+  "deviceClassEditor.widget.controlGroupsEditor.name": {
+    "message": "Control Groups",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/widgets.tsx"
       ]
     ],
     "translation": "Control Groups"
@@ -2511,6 +2643,39 @@
     ],
     "translation": "Delete condition"
   },
+  "deviceClassEditor.controlGroups.undo.deleteGroup": {
+    "message": "Delete Control Group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/state.ts"
+      ]
+    ],
+    "translation": "Delete Control Group"
+  },
+  "deviceClassEditor.controlGroups.list.delete": {
+    "message": "Delete Control Groups",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Delete Control Groups"
+  },
+  "deviceClassEditor.controlGroups.undo.deleteStructure": {
+    "message": "Delete Control Groups",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/state.ts"
+      ]
+    ],
+    "translation": "Delete Control Groups"
+  },
   "deviceClassEditor.dmx.undo.deleteChunk": {
     "message": "Delete DMX Chunk",
     "placeholders": {},
@@ -2609,6 +2774,17 @@
       ]
     ],
     "translation": "Delete Enum Choice"
+  },
+  "deviceClassEditor.controlGroups.deleteGroup": {
+    "message": "Delete Group {number}",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Delete Group {number}"
   },
   "deviceClassEditor.dmxModeBar.delete": {
     "message": "Delete Mode",
@@ -3253,6 +3429,17 @@
       ]
     ],
     "translation": "Edit Command Class Return Value"
+  },
+  "deviceClassEditor.controlGroups.undo.editGroup": {
+    "message": "Edit Control Group",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/state.ts"
+      ]
+    ],
+    "translation": "Edit Control Group"
   },
   "deviceClassEditor.deviceInfo.undo.editDeviceInfo": {
     "message": "Edit Device Info",
@@ -4025,6 +4212,30 @@
     ],
     "translation": "Gray"
   },
+  "deviceClassEditor.controlGroups.group": {
+    "message": "Group {number}",
+    "placeholders": {},
+    "comments": [
+      "{number} is the group's position, such as 2, or 2.1 when nested."
+    ],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Group {number}"
+  },
+  "deviceClassEditor.widget.controlGroupsEditor.description": {
+    "message": "Group the parameters and commands that belong together",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/widgets.tsx"
+      ]
+    ],
+    "translation": "Group the parameters and commands that belong together"
+  },
   "deviceClassEditor.dmxDisplay.hex": {
     "message": "Hex",
     "placeholders": {},
@@ -4142,6 +4353,17 @@
     "origin": [
       [
         "src/features/deviceClassEditor/parametersEditor/ParameterEditor.tsx"
+      ]
+    ],
+    "translation": "ID"
+  },
+  "deviceClassEditor.controlGroups.id": {
+    "message": "ID",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
       ]
     ],
     "translation": "ID"
@@ -4409,6 +4631,19 @@
       ]
     ],
     "translation": "Importing discards everything currently in the app."
+  },
+  "deviceClassEditor.controlGroups.inAnotherGroup": {
+    "message": "In another group",
+    "placeholders": {},
+    "comments": [
+      "Heads the items that will move here from the group they are in."
+    ],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "In another group"
   },
   "deviceClassEditor.paramMinMaxDefault.inactiveByDefault": {
     "message": "Inactive by default",
@@ -5065,6 +5300,20 @@
       ],
       [
         "src/features/deviceClassEditor/localizationRegistry.ts"
+      ],
+      [
+        "src/features/deviceClassEditor/localizationRegistry.ts"
+      ]
+    ],
+    "translation": "Name"
+  },
+  "deviceClassEditor.controlGroups.name": {
+    "message": "Name",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
       ]
     ],
     "translation": "Name"
@@ -5786,6 +6035,17 @@
     "origin": [
       [
         "src/features/deviceClassEditor/controller/ParametersPanel.tsx"
+      ]
+    ],
+    "translation": "Parameters"
+  },
+  "deviceClassEditor.controlGroups.parameters": {
+    "message": "Parameters",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
       ]
     ],
     "translation": "Parameters"
@@ -6636,6 +6896,17 @@
     ],
     "translation": "Select an item..."
   },
+  "deviceClassEditor.controlGroups.list.selectPrompt": {
+    "message": "Select control groups to start editing",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "Select control groups to start editing"
+  },
   "navbar.importCodex.selectDeviceClass": {
     "message": "Select Device Class to import:",
     "placeholders": {},
@@ -7237,6 +7508,28 @@
       ]
     ],
     "translation": "Test the device class with a virtual controller"
+  },
+  "deviceClassEditor.controlGroups.commandMissing": {
+    "message": "The device class has no such command",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "The device class has no such command"
+  },
+  "deviceClassEditor.controlGroups.parameterMissing": {
+    "message": "The device class has no such parameter",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/features/deviceClassEditor/controlGroupsEditor/ControlGroupsEditor.tsx"
+      ]
+    ],
+    "translation": "The device class has no such parameter"
   },
   "deviceClassEditor.structure3DViewport.drivenByDmx": {
     "message": "The DMX controller tab is posing the controls it has values for. Close it to pose them here.",

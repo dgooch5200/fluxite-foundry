@@ -1,0 +1,5371 @@
+{
+  "formatVersion": 1,
+  "exportedAt": "2026-12-28T01:07:28.707Z",
+  "stateVersion": 9,
+  "state": {
+    "appSettings": {
+      "theme": "system",
+      "orgId": {
+        "type": "org",
+        "id": "com.example"
+      },
+      "authoringLocale": "en-US",
+      "uiLocale": "system"
+    },
+    "session": {
+      "openDocuments": [
+        "LPl05t6xwJhnXMC41MtYr",
+        "zzD24LB_ZzplCQblhA-7i"
+      ],
+      "selectedDocumentId": "LPl05t6xwJhnXMC41MtYr",
+      "layouts": {
+        "LPl05t6xwJhnXMC41MtYr": "{\"type\":\"row\",\"weight\":100,\"id\":\"f7l0k1KxH1v9E4ValpqGQ\",\"children\":[{\"type\":\"tabset\",\"weight\":50,\"id\":\"KFfAt0TYviO0WkznwyJfm\",\"children\":[{\"type\":\"tab\",\"name\":\"Parameters Editor\",\"component\":\"parametersEditor\",\"id\":\"0Exn7CRrxmo2pLJq6r5LH\"}]},{\"type\":\"tabset\",\"weight\":50,\"id\":\"Xj3sno22nHgRIGNeXZOnN\",\"children\":[{\"type\":\"tab\",\"name\":\"Device Info Editor\",\"component\":\"deviceInfoEditor\",\"id\":\"vZcz0UtD0jq7sGVlkq00Y\"}]}]}",
+        "zzD24LB_ZzplCQblhA-7i": "{\"type\":\"row\",\"weight\":100,\"id\":\"XrjzpDZi9Ow-fAaFpyxM8\",\"children\":[{\"type\":\"tabset\",\"weight\":50,\"id\":\"A3f9fg_tdktlP-8Yo17j5\",\"children\":[{\"type\":\"tab\",\"name\":\"Parameters Editor\",\"component\":\"parametersEditor\",\"id\":\"IouV9CbTGti8ZDA7bgyU5\"}]},{\"type\":\"tabset\",\"weight\":50,\"id\":\"60j0ijTADSUo2bg6zQ6ug\",\"children\":[{\"type\":\"tab\",\"name\":\"Device Info Editor\",\"component\":\"deviceInfoEditor\",\"id\":\"5aaVx-JzSmXapHLA058Lt\"}]}]}"
+      }
+    },
+    "documents": {
+      "LPl05t6xwJhnXMC41MtYr": {
+        "type": "deviceClass",
+        "orgId": {
+          "type": "org",
+          "id": "com.martin"
+        },
+        "deviceClassId": "encore-performance-cold",
+        "deviceClassVersion": "1.0.0",
+        "basicData": {
+          "publishDate": "2023-01-01T09:00:00Z",
+          "author": "ESTA E1.73 Task Group",
+          "history": {
+            "2023-01-01T09:00:00Z": "Initial release"
+          },
+          "manufacturerName": "HARMAN",
+          "manufacturerUrl": "https://www.martin.com",
+          "manufacturerEstaId": "4d50",
+          "modelName": "MAC Encore Performance CLD",
+          "modelCategory": "lighting",
+          "modelSubcategory": "moving-profile",
+          "compatibleFirmwareVersions": [
+            "1.0.0"
+          ],
+          "localized": {
+            "description": "H-DznJwPKg4Md_Oo5Nk4O"
+          }
+        },
+        "libraries": {
+          "org.esta.lib.core": "1.0.0",
+          "org.esta.lib.intensity-color": "1.0.0",
+          "org.esta.lib.motion": "1.0.0"
+        },
+        "parameterClasses": {
+          "A_vFbpVYMucgoYBG-nTnv": {
+            "codexId": "effects/animation/rotate/offset",
+            "dataType": "number",
+            "unit": {
+              "name": "degree"
+            },
+            "localized": {
+              "name": "VWM9N2weQcM6QsbaYEO_j",
+              "description": "Me5xGbhmRhaCUgIORT46W"
+            }
+          },
+          "ft2KPb5fqila_wXiEldxf": {
+            "codexId": "effects/animation/incline/angle",
+            "dataType": "number",
+            "unit": {
+              "name": "degree"
+            },
+            "localized": {
+              "name": "s0iEz65BqsqFKDcUD21bI",
+              "description": "Yjwm_cBGPwj0vWbQk-47W"
+            }
+          },
+          "Ku4uTjeX9nBlyVsGY5dGJ": {
+            "codexId": "shape/iris/insert",
+            "dataType": "number",
+            "unit": {
+              "name": "ratio"
+            },
+            "localized": {
+              "name": "z2dr9XsR7lW9dzwNiBgav",
+              "description": "Z21qm2Ew0gA-mr2eUNJBg"
+            }
+          },
+          "--yiAmf9JFlZrU9DS1urE": {
+            "codexId": "physical/fan-mode",
+            "dataType": "number",
+            "unit": {
+              "name": "none"
+            },
+            "localized": {
+              "name": "NgFl1GH_B9y1sLmM1d0JY",
+              "description": "LlFqC9E-0Stai71nHDqF-"
+            }
+          },
+          "l-rlbYqdchAn9hq-sHvP4": {
+            "codexId": "color/ctc",
+            "dataType": "number",
+            "unit": {
+              "name": "ratio"
+            },
+            "localized": {
+              "name": "0E3ueHrU64O-VHlTDV9sn",
+              "description": "NEjcVelLUQvH17PZVN_0P"
+            }
+          },
+          "-9uhrGpYHTY_KwXywQz0B": {
+            "codexId": "macro/offset",
+            "dataType": "number",
+            "unit": {
+              "name": "degree"
+            },
+            "localized": {
+              "name": "VWM9N2weQcM6QsbaYEO_j",
+              "description": "-UInWlopERnTg7duU2_m_"
+            }
+          },
+          "SGeYKEZppSh1d-EpfMN4K": {
+            "codexId": "shape/frame/rotate/offset",
+            "dataType": "number",
+            "unit": {
+              "name": "degree"
+            },
+            "localized": {
+              "name": "VWM9N2weQcM6QsbaYEO_j",
+              "description": "ujY3NmEWK4U41qHWSAlrt"
+            }
+          },
+          "-3TOVbgNa1y-xi_4XGdT6": {
+            "codexId": "macro/rate",
+            "dataType": "number",
+            "unit": {
+              "name": "hertz"
+            },
+            "localized": {
+              "name": "eSxqjXBaTs6NqRV5T8O8W",
+              "description": "nThuFeUxrVXMpXvhHlPIy"
+            }
+          },
+          "TDfdQQYged4QJPxPeWpi5": {
+            "codexId": "gobo/rotate/spin",
+            "dataType": "number",
+            "unit": {
+              "name": "rpm"
+            },
+            "localized": {
+              "name": "CD9xKhWIZ2IoJLJeOF45c",
+              "description": "4fvtC8cj91axCj7hCueHp"
+            }
+          },
+          "AEoT9rSOOg8Wvz0IIxwjZ": {
+            "codexId": "gobo/select/cycle-fixed",
+            "dataType": "number",
+            "unit": {
+              "name": "hertz"
+            },
+            "localized": {
+              "name": "6m4g_gT3URkQO63HPoR9H",
+              "description": "KqnsJleJ75XeoroKW0dm9"
+            }
+          },
+          "_n3fM3D4wyog2cDhGxidq": {
+            "codexId": "physical/reset",
+            "dataType": "number",
+            "unit": {
+              "name": "none"
+            },
+            "localized": {
+              "name": "Kfcxl0ZyBdVrAMMFH3Mzp",
+              "description": "bBPYTMAdwqP9ruunNfITB"
+            }
+          },
+          "xe6P6K3udYMk-Bve66zK_": {
+            "codexId": "gobo/select/index",
+            "dataType": "number",
+            "unit": {
+              "name": "none"
+            },
+            "localized": {
+              "name": "aq4kgBiEaJeDnicMN6_TM",
+              "description": "E0lQC3ZFfQVm3Ntfgpu7A"
+            }
+          },
+          "xSTKfY72jgCkdPw3ObcLy": {
+            "codexId": "shape/frame/angle",
+            "dataType": "number",
+            "unit": {
+              "name": "degree"
+            },
+            "localized": {
+              "name": "s0iEz65BqsqFKDcUD21bI",
+              "description": "GLjvv-PVSR4wRnvMi17Hf"
+            }
+          },
+          "9yCFyDJQx2d0QyCfpJGsD": {
+            "codexId": "lamp/emulation",
+            "dataType": "number",
+            "unit": {
+              "name": "none"
+            },
+            "localized": {
+              "name": "QouqEes-xE4a5aZHvf0vl",
+              "description": "NevWd4XRcYFz3MVnsCSlc"
+            }
+          },
+          "MC4bpItxiEs4uULmcs8DR": {
+            "codexId": "gobo/rotate/offset",
+            "dataType": "number",
+            "unit": {
+              "name": "degree"
+            },
+            "localized": {
+              "name": "VWM9N2weQcM6QsbaYEO_j",
+              "description": "aaZheHgBN6vHeZXkpCsoU"
+            }
+          },
+          "cM-CgQtDSYq2QMUwxRh-F": {
+            "codexId": "gobo/rotate/shake-rate",
+            "dataType": "number",
+            "unit": {
+              "name": "hertz"
+            },
+            "localized": {
+              "name": "WhAZf8WAMjwVO-BSM8gz3",
+              "description": "VXUVFZZzkuRuekWcZK26b"
+            }
+          },
+          "fPOnK_kxA_BS_-8HOrUOx": {
+            "codexId": "effects/frost/insert",
+            "dataType": "number",
+            "unit": {
+              "name": "ratio"
+            },
+            "localized": {
+              "name": "z2dr9XsR7lW9dzwNiBgav",
+              "description": "MhQDX1z4a6LEGA6Cudi9i"
+            }
+          },
+          "AFCABmASCZg7AWew2ABjp": {
+            "codexId": "shape/zoom/field-angle",
+            "dataType": "number",
+            "unit": {
+              "name": "degree"
+            },
+            "localized": {
+              "name": "MALxxPo4Dc3hKm6yUpKPq",
+              "description": "dJPj9TnrVsu23B4MQqsdT"
+            }
+          },
+          "pkyz5yJItmwKdWYfgLBN2": {
+            "codexId": "lamp/dim-curve",
+            "dataType": "number",
+            "unit": {
+              "name": "none"
+            },
+            "localized": {
+              "name": "jyIDhtTE5d7ycEzJ2zO3w",
+              "description": "LUyG3xZpdDmapyCYvBSsV"
+            }
+          },
+          "cUEOIdzif_wlTv5TdswpX": {
+            "codexId": "display/brightness",
+            "dataType": "number",
+            "unit": {
+              "name": "none"
+            },
+            "localized": {
+              "name": "bsatx5FKXEc9F9xB7nuU2",
+              "description": "15u0H9kRWhe4nTSULZ076"
+            }
+          },
+          "n8T7OM1TaN-jyqQZMaowJ": {
+            "codexId": "effects/animation/rotate/spin",
+            "dataType": "number",
+            "unit": {
+              "name": "rpm"
+            },
+            "localized": {
+              "name": "CD9xKhWIZ2IoJLJeOF45c",
+              "description": "MobtZcdFJJZ40Br59O_KH"
+            }
+          },
+          "-JCOfOlLD8dmtWpKs9W6k": {
+            "codexId": "macro/program",
+            "dataType": "number",
+            "unit": {
+              "name": "none"
+            },
+            "localized": {
+              "name": "UYIDZvqdC1VPfgwI_c9RR",
+              "description": "RTH8v5ktjdLxi5IE6uTcI"
+            }
+          },
+          "u7ja3fL9WgIYcWveZ7f2v": {
+            "codexId": "shape/zoom/focal-distance",
+            "dataType": "number",
+            "unit": {
+              "name": "ratio"
+            },
+            "localized": {
+              "name": "2dbOMQdkGByFIBtWIWnYs",
+              "description": "e94LlvwxwYTvP633UTh1k"
+            }
+          },
+          "TsiBjMbWwQbJ8RGXutHKP": {
+            "codexId": "shape/frame/insert",
+            "dataType": "number",
+            "unit": {
+              "name": "ratio"
+            },
+            "localized": {
+              "name": "z2dr9XsR7lW9dzwNiBgav",
+              "description": "oscw_xzVIp1aqljzGNdmw"
+            }
+          }
+        },
+        "structureClasses": {},
+        "serializerClasses": {},
+        "resourceClasses": {
+          "mYXoZ32x3fFyoD8lrEv7s": {
+            "codexId": "animation-image",
+            "mediaType": [
+              "image/jpeg",
+              "image/png"
+            ],
+            "localized": {
+              "name": "ppJ_b-3PQ_rwZv3ocP-Tc",
+              "description": "dJQ3VwldpozmLUAOOR6yx"
+            }
+          },
+          "lrWmIR5H_PdDZwGKdYlHe": {
+            "codexId": "gobo-image",
+            "mediaType": [
+              "image/jpeg",
+              "image/png"
+            ],
+            "localized": {
+              "name": "8QA9VqNMUL83ZkFkOR8ZC",
+              "description": "Zrq03R26fq5BmfOKRBOos"
+            }
+          }
+        },
+        "commandClasses": {},
+        "parameterEditors": [
+          "tShZXiUBM9UmH_av2qrTU",
+          "1puFKM00QPxS2ynHBqEhd",
+          "_4ORi8HhkK6iMmZE8qx0o",
+          "nx0Sx0RXkYEMNZUyPan6h",
+          "lWDcPi2VqGw8XAccHVpTo",
+          "dG6A9Eab-PfE6U5R1RIsK",
+          "Y4xdvfTzEY_oWl09TZLKJ",
+          "nmgReV48fL-2m32-qGsdC",
+          "lvNXQtXXoEBUdApTF02Yx",
+          "qscaisgxdyq-PUgd-4AnR",
+          "glgQyjt3fdZtFpPB_PsL8",
+          "O3QSToAmUVgYETxts1Lha",
+          "-Bc0ZP5EpIGDq2AfwuPGm",
+          "JMtr18J8WH9gooe4L7pOQ",
+          "BugUBABJXtBkQ_qhkvyW6",
+          "1p9Yo7lE1tSn3p7k-5rbE",
+          "PyX3Rx32jhVnOjd0p-zMh",
+          "jPmPFGoXx3rPvMBsmZvEl",
+          "vSDVyabEP10JEIZ27O7Ds",
+          "lUve5eNm6R3hkhl4M2qNm",
+          "eLJL_ldyKlJFuo0CGaFd7",
+          "6w0LARezio1PSsp2KAy2a",
+          "0HV75XJxh9i_ZlKBbRAjy",
+          "T5BZISaYXJ3tjrqShGK5I",
+          "ylBStp7LRA3oQsKrCS8Js",
+          "e_9tDwJWgUFwq86hEE13C",
+          "HhxyUR0Rl_mAqyw-wjT1v",
+          "9EBB--Bav6P9w2XOF00Qz",
+          "kKhDx7J1RnsQjLZ_w_nSW",
+          "CW-NI9WTGXXN6kgZq1v-D",
+          "xBNvzIzzf6a-zOoi-wcCi",
+          "b5hQdJS603DB5AXTUCZSV",
+          "TxmlqS5FERKEFU4HiZ9Z1",
+          "EFTWBx36ZNtBU9bIMNdWN",
+          "pkVczt1O_nBN2dD6NctW9",
+          "-hTLI4zLYDNMu6EB5LFDh",
+          "dsQVUIuXX_BCb7d32pEOB",
+          "Pk7UM_XJr4YnO5NKYepQF",
+          "eYMYadLXtyv_2sV0flCK4"
+        ],
+        "parameters": {
+          "tShZXiUBM9UmH_av2qrTU": {
+            "codexId": "macro-program",
+            "class": {
+              "type": "local",
+              "id": "-JCOfOlLD8dmtWpKs9W6k"
+            },
+            "count": {
+              "type": "fixed",
+              "value": 2
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 255,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "1puFKM00QPxS2ynHBqEhd": {
+            "codexId": "pan",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/rotate/offset"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -270,
+            "maximum": 270,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "_4ORi8HhkK6iMmZE8qx0o": {
+            "codexId": "color-select-spin",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "color/select/cycle-fixed"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -300,
+            "maximum": 300,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "nx0Sx0RXkYEMNZUyPan6h": {
+            "codexId": "tungsten-emulation",
+            "class": {
+              "type": "local",
+              "id": "9yCFyDJQx2d0QyCfpJGsD"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "lWDcPi2VqGw8XAccHVpTo": {
+            "codexId": "shutter",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "intensity/shutter"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "default": {
+              "type": "bool",
+              "value": true
+            },
+            "localized": {}
+          },
+          "dG6A9Eab-PfE6U5R1RIsK": {
+            "codexId": "macro-offset",
+            "class": {
+              "type": "local",
+              "id": "-9uhrGpYHTY_KwXywQz0B"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 10,
+            "maximum": 350,
+            "default": {
+              "type": "numeric",
+              "value": 10
+            },
+            "localized": {}
+          },
+          "Y4xdvfTzEY_oWl09TZLKJ": {
+            "codexId": "zoom",
+            "class": {
+              "type": "local",
+              "id": "AFCABmASCZg7AWew2ABjp"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 12,
+            "maximum": 48,
+            "default": {
+              "type": "numeric",
+              "value": 36
+            },
+            "localized": {}
+          },
+          "nmgReV48fL-2m32-qGsdC": {
+            "codexId": "color-select-index",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "color/select/index"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 7,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "wrapping": true,
+            "localized": {}
+          },
+          "lvNXQtXXoEBUdApTF02Yx": {
+            "codexId": "tilt",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/rotate/offset"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -128.5,
+            "maximum": 129.5,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "qscaisgxdyq-PUgd-4AnR": {
+            "codexId": "display-brightness",
+            "class": {
+              "type": "local",
+              "id": "cUEOIdzif_wlTv5TdswpX"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "glgQyjt3fdZtFpPB_PsL8": {
+            "codexId": "intensity",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "intensity/dimmer"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "O3QSToAmUVgYETxts1Lha": {
+            "codexId": "macro-sync",
+            "class": {
+              "type": "local",
+              "id": "-JCOfOlLD8dmtWpKs9W6k"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 4,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "-Bc0ZP5EpIGDq2AfwuPGm": {
+            "codexId": "gobo-rotator-spin",
+            "class": {
+              "type": "local",
+              "id": "TDfdQQYged4QJPxPeWpi5"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -300,
+            "maximum": 300,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "JMtr18J8WH9gooe4L7pOQ": {
+            "codexId": "animation-offset",
+            "class": {
+              "type": "local",
+              "id": "A_vFbpVYMucgoYBG-nTnv"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -180,
+            "maximum": 180,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "BugUBABJXtBkQ_qhkvyW6": {
+            "codexId": "strobe-waveform",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "intensity/strobe/waveform"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "localized": {}
+          },
+          "1p9Yo7lE1tSn3p7k-5rbE": {
+            "codexId": "ctc",
+            "class": {
+              "type": "local",
+              "id": "l-rlbYqdchAn9hq-sHvP4"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "PyX3Rx32jhVnOjd0p-zMh": {
+            "codexId": "fan-mode",
+            "class": {
+              "type": "local",
+              "id": "--yiAmf9JFlZrU9DS1urE"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 4,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "jPmPFGoXx3rPvMBsmZvEl": {
+            "codexId": "edge",
+            "class": {
+              "type": "local",
+              "id": "u7ja3fL9WgIYcWveZ7f2v"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0.5
+            },
+            "localized": {}
+          },
+          "vSDVyabEP10JEIZ27O7Ds": {
+            "codexId": "color-effect-program",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "color/macro/program"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "localized": {}
+          },
+          "lUve5eNm6R3hkhl4M2qNm": {
+            "codexId": "dimmer-curve",
+            "class": {
+              "type": "local",
+              "id": "pkyz5yJItmwKdWYfgLBN2"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 3,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "eLJL_ldyKlJFuo0CGaFd7": {
+            "codexId": "cyan",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "color/subtractive/filter"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "6w0LARezio1PSsp2KAy2a": {
+            "codexId": "color-effect-rate",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "color/macro/rate"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0.5,
+            "maximum": 5,
+            "default": {
+              "type": "numeric",
+              "value": 5
+            },
+            "localized": {}
+          },
+          "0HV75XJxh9i_ZlKBbRAjy": {
+            "codexId": "frame-angle",
+            "class": {
+              "type": "local",
+              "id": "xSTKfY72jgCkdPw3ObcLy"
+            },
+            "count": {
+              "type": "fixed",
+              "value": 4
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -45,
+            "maximum": 45,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "T5BZISaYXJ3tjrqShGK5I": {
+            "codexId": "iris",
+            "class": {
+              "type": "local",
+              "id": "Ku4uTjeX9nBlyVsGY5dGJ"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "ylBStp7LRA3oQsKrCS8Js": {
+            "codexId": "animation-incline",
+            "class": {
+              "type": "local",
+              "id": "ft2KPb5fqila_wXiEldxf"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 90,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "e_9tDwJWgUFwq86hEE13C": {
+            "codexId": "strobe-rate",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "intensity/strobe/rate-fixed"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0.1,
+            "maximum": 10,
+            "default": {
+              "type": "numeric",
+              "value": 0.1
+            },
+            "localized": {}
+          },
+          "HhxyUR0Rl_mAqyw-wjT1v": {
+            "codexId": "gobo-rotator-rotation",
+            "class": {
+              "type": "local",
+              "id": "MC4bpItxiEs4uULmcs8DR"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -180,
+            "maximum": 180,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "9EBB--Bav6P9w2XOF00Qz": {
+            "codexId": "magenta",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "color/subtractive/filter"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "kKhDx7J1RnsQjLZ_w_nSW": {
+            "codexId": "gobo-select-index",
+            "class": {
+              "type": "local",
+              "id": "xe6P6K3udYMk-Bve66zK_"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 6,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "wrapping": true,
+            "localized": {}
+          },
+          "CW-NI9WTGXXN6kgZq1v-D": {
+            "codexId": "run-mode",
+            "class": {
+              "type": "local",
+              "id": "_n3fM3D4wyog2cDhGxidq"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 4,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "xBNvzIzzf6a-zOoi-wcCi": {
+            "codexId": "macro-rate",
+            "class": {
+              "type": "local",
+              "id": "-3TOVbgNa1y-xi_4XGdT6"
+            },
+            "count": {
+              "type": "fixed",
+              "value": 2
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -10,
+            "maximum": 10,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "b5hQdJS603DB5AXTUCZSV": {
+            "codexId": "color-select-continuous",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "color/select/index"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 160,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "TxmlqS5FERKEFU4HiZ9Z1": {
+            "codexId": "gate-angle",
+            "class": {
+              "type": "local",
+              "id": "SGeYKEZppSh1d-EpfMN4K"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -180,
+            "maximum": 180,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "EFTWBx36ZNtBU9bIMNdWN": {
+            "codexId": "frost",
+            "class": {
+              "type": "local",
+              "id": "fPOnK_kxA_BS_-8HOrUOx"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "pkVczt1O_nBN2dD6NctW9": {
+            "codexId": "gobo-rotator-shake",
+            "class": {
+              "type": "local",
+              "id": "cM-CgQtDSYq2QMUwxRh-F"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0.1,
+            "maximum": 10,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "-hTLI4zLYDNMu6EB5LFDh": {
+            "codexId": "animation-spin",
+            "class": {
+              "type": "local",
+              "id": "n8T7OM1TaN-jyqQZMaowJ"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -300,
+            "maximum": 300,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "dsQVUIuXX_BCb7d32pEOB": {
+            "codexId": "yellow",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.intensity-color",
+              "codexId": "color/subtractive/filter"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "Pk7UM_XJr4YnO5NKYepQF": {
+            "codexId": "gobo-select-spin",
+            "class": {
+              "type": "local",
+              "id": "AEoT9rSOOg8Wvz0IIxwjZ"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -300,
+            "maximum": 300,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "eYMYadLXtyv_2sV0flCK4": {
+            "codexId": "frame-insert",
+            "class": {
+              "type": "local",
+              "id": "TsiBjMbWwQbJ8RGXutHKP"
+            },
+            "count": {
+              "type": "fixed",
+              "value": 4
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": 0,
+            "maximum": 1,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          }
+        },
+        "resourceEditors": [
+          "E1sQkhnS1pIFl7hHzDndl",
+          "V11TEvRY1mutO8ZZVjZsi",
+          "jdWTnwz5me9kbxtS7uNyF",
+          "W8W3WRJUcaGoPk4FrNj0_",
+          "k0tfCApFPA_VKE2Q1BOf2",
+          "GqMRqw4FhRg-Lj3Mkouz4",
+          "dn5zpbCq-WhiU6W4mEWiG",
+          "vC5F0qT5fJxgY_b4lcSYk",
+          "FkecDYaESjIwtACW2jgDy"
+        ],
+        "resources": {
+          "E1sQkhnS1pIFl7hHzDndl": {
+            "codexId": "gobo-1",
+            "class": {
+              "type": "local",
+              "id": "lrWmIR5H_PdDZwGKdYlHe"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "55f34864-8093-47b9-a7d6-5adf5d36937c"
+          },
+          "V11TEvRY1mutO8ZZVjZsi": {
+            "codexId": "gobo-4",
+            "class": {
+              "type": "local",
+              "id": "lrWmIR5H_PdDZwGKdYlHe"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "67afd75e-d571-46b4-8c58-147076389ca0"
+          },
+          "jdWTnwz5me9kbxtS7uNyF": {
+            "codexId": "gobo-2",
+            "class": {
+              "type": "local",
+              "id": "lrWmIR5H_PdDZwGKdYlHe"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "3f65ab0f-a03a-48eb-9164-f969cb578ed0"
+          },
+          "W8W3WRJUcaGoPk4FrNj0_": {
+            "codexId": "gobo-5",
+            "class": {
+              "type": "local",
+              "id": "lrWmIR5H_PdDZwGKdYlHe"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "8fd3855e-0c0d-4993-b7dc-89c00d9177fb"
+          },
+          "k0tfCApFPA_VKE2Q1BOf2": {
+            "codexId": "model-low",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "3d-model"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "776d97af-e08d-4550-b6a9-f65cd8fea313"
+          },
+          "GqMRqw4FhRg-Lj3Mkouz4": {
+            "codexId": "model-med",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "3d-model"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "2b84d817-1e1e-496b-b75b-052100935579"
+          },
+          "dn5zpbCq-WhiU6W4mEWiG": {
+            "codexId": "gobo-3",
+            "class": {
+              "type": "local",
+              "id": "lrWmIR5H_PdDZwGKdYlHe"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "cf97101b-5f2d-46b3-bbc9-9bf78cc97440"
+          },
+          "vC5F0qT5fJxgY_b4lcSYk": {
+            "codexId": "model-high",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "3d-model"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "4fcfc0d1-4d9b-4e98-b27a-1b360165c02b"
+          },
+          "FkecDYaESjIwtACW2jgDy": {
+            "codexId": "animation",
+            "class": {
+              "type": "local",
+              "id": "mYXoZ32x3fFyoD8lrEv7s"
+            },
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "assetId": "8fb11032-e3bd-42c5-b575-c1d1c13a8b18"
+          }
+        },
+        "resourceAssets": {},
+        "commandEditors": [],
+        "commands": {},
+        "commandClassArguments": {},
+        "commandClassReturnValues": {},
+        "enumChoices": {},
+        "dmxSerializers": {
+          "Xr4Geg9srQo4gnqo1Wm2y": {
+            "codexId": "dmx",
+            "access": [
+              "read"
+            ],
+            "lifetime": "static",
+            "chunks": {
+              "_jrnMVlwrrZK2E9QIFohR": {
+                "offsets": [
+                  15,
+                  16
+                ]
+              },
+              "8LVfh1aWdAZKUQc2KxGcv": {
+                "offsets": [
+                  28,
+                  29
+                ]
+              },
+              "Szm0dZ7_G19yqTAhodHUF": {
+                "offsets": [
+                  27
+                ]
+              },
+              "5xYtnHbKk0C4DMqzxBavm": {
+                "offsets": [
+                  8
+                ]
+              },
+              "wmrSuNqp8mCRuEqTAT35k": {
+                "offsets": [
+                  24
+                ]
+              },
+              "43j5lKt6d7CkBmWiQeS8O": {
+                "offsets": [
+                  20
+                ]
+              },
+              "H6UHcQ2jUPN9dJ_1IIqco": {
+                "offsets": [
+                  6
+                ]
+              },
+              "cGgEyw0tsQ0wtuURT5KOL": {
+                "offsets": [
+                  12
+                ]
+              },
+              "u22nv2Wc0PWvPwFbPaN3S": {
+                "offsets": [
+                  21
+                ]
+              },
+              "B3S3m9BZd7iFliskHQInx": {
+                "offsets": [
+                  23
+                ]
+              },
+              "MQOInaK4YhcUvy2UgeKn8": {
+                "offsets": [
+                  11
+                ]
+              },
+              "DahzGp6WlAEMvPulblb0J": {
+                "offsets": [
+                  4
+                ]
+              },
+              "mgEhIRogzbqMnRqQEGKOM": {
+                "offsets": [
+                  37
+                ]
+              },
+              "63drjEEggeOSfEblRUiYv": {
+                "offsets": [
+                  32
+                ]
+              },
+              "VXZGoLmVonzlf-HQGJrTW": {
+                "offsets": [
+                  33
+                ]
+              },
+              "r42_rW4DCXY9v123TpSDS": {
+                "offsets": [
+                  19
+                ]
+              },
+              "yZYS7lfrmAnoZIQSiEMe6": {
+                "offsets": [
+                  30,
+                  31
+                ]
+              },
+              "J3ce2Ulj0SmPThRPtm6EL": {
+                "offsets": [
+                  36
+                ]
+              },
+              "tRsWnLSuXEemTQ3MRoJbD": {
+                "offsets": [
+                  5
+                ]
+              },
+              "cWshV5BTTO5bLtFIthKP9": {
+                "offsets": [
+                  13
+                ]
+              },
+              "V3Rwdk0h_c46zT9Fx2g4Q": {
+                "offsets": [
+                  9,
+                  10
+                ]
+              },
+              "QAh65WYHsoRyWJRYLeIbb": {
+                "offsets": [
+                  26
+                ]
+              },
+              "9QXjyFKjP9XDRmCBdrw8l": {
+                "offsets": [
+                  22
+                ]
+              },
+              "cz8J8mndPw_244TokfmXx": {
+                "offsets": [
+                  7
+                ]
+              },
+              "PfHxGF93D721TzbR5uU2a": {
+                "offsets": [
+                  17,
+                  18
+                ]
+              },
+              "hen5-IHPtm6TRKgjCyhmp": {
+                "offsets": [
+                  25
+                ]
+              },
+              "uOxZYD6PbEa7IRecsHc2o": {
+                "offsets": [
+                  0
+                ]
+              },
+              "6t67yQn56oqX0VK8p43Id": {
+                "offsets": [
+                  3
+                ]
+              },
+              "BEC3ff8mDycC8uAIPBLI1": {
+                "offsets": [
+                  1,
+                  2
+                ]
+              },
+              "xRJI08ofICXYLh_E5Y1nY": {
+                "offsets": [
+                  14
+                ]
+              },
+              "qfzrGHbvZ1E5js_iDEQQW": {
+                "offsets": [
+                  35
+                ]
+              },
+              "IGAdxaoqlZ4t3kdTDBac0": {
+                "offsets": [
+                  34
+                ]
+              }
+            },
+            "mappingGroups": {
+              "QJKyL6WNhFP8tkvrvsPw-": {
+                "chunkId": "_jrnMVlwrrZK2E9QIFohR",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "Y4xdvfTzEY_oWl09TZLKJ"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 12,
+                          "end": 48
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 65535
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "sD-imWe53pg1LlyrTixpY": {
+                "chunkId": "8LVfh1aWdAZKUQc2KxGcv",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "1puFKM00QPxS2ynHBqEhd"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -270,
+                          "end": 270
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 65535,
+                          "chunkEnd": 0
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "D0NFnCKkkubfIz5h9cROD": {
+                "chunkId": "Szm0dZ7_G19yqTAhodHUF",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "TxmlqS5FERKEFU4HiZ9Z1"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -180,
+                          "end": 180
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "ucbIrTZ5EOAsN1oweW0We": {
+                "chunkId": "5xYtnHbKk0C4DMqzxBavm",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "kKhDx7J1RnsQjLZ_w_nSW"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 9
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 10,
+                          "chunkEnd": 14
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 2
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 15,
+                          "chunkEnd": 19
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 3
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 20,
+                          "chunkEnd": 24
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 4
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 25,
+                          "chunkEnd": 29
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 5
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 30,
+                          "chunkEnd": 34
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 35,
+                          "chunkEnd": 39
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 2
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 40,
+                          "chunkEnd": 44
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 3
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 45,
+                          "chunkEnd": 49
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 4
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 50,
+                          "chunkEnd": 54
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 5
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 55,
+                          "chunkEnd": 59
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "pkVczt1O_nBN2dD6NctW9"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0.1,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 60,
+                          "chunkEnd": 89
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "kKhDx7J1RnsQjLZ_w_nSW"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "pkVczt1O_nBN2dD6NctW9"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0.1,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 90,
+                          "chunkEnd": 119
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "kKhDx7J1RnsQjLZ_w_nSW"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "pkVczt1O_nBN2dD6NctW9"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0.1,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 120,
+                          "chunkEnd": 149
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "kKhDx7J1RnsQjLZ_w_nSW"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 3
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "pkVczt1O_nBN2dD6NctW9"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0.1,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 150,
+                          "chunkEnd": 179
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "kKhDx7J1RnsQjLZ_w_nSW"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 4
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "pkVczt1O_nBN2dD6NctW9"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0.1,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 180,
+                          "chunkEnd": 209
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "kKhDx7J1RnsQjLZ_w_nSW"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 5
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "Pk7UM_XJr4YnO5NKYepQF"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -300,
+                          "end": 300
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 255,
+                          "chunkEnd": 210
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "DN-6N8awJNklujqzD2M9K": {
+                "chunkId": "wmrSuNqp8mCRuEqTAT35k",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "0HV75XJxh9i_ZlKBbRAjy",
+                      "index": 2
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -45,
+                          "end": 45
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "UFf1XXgdQANZa9jct1UWf": {
+                "chunkId": "43j5lKt6d7CkBmWiQeS8O",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "0HV75XJxh9i_ZlKBbRAjy",
+                      "index": 0
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -45,
+                          "end": 45
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "ONdv4XweRa_oScupGakJ9": {
+                "chunkId": "H6UHcQ2jUPN9dJ_1IIqco",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "1p9Yo7lE1tSn3p7k-5rbE"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "upXxTgMlx_wM4pSc1qN5F": {
+                "chunkId": "cGgEyw0tsQ0wtuURT5KOL",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "JMtr18J8WH9gooe4L7pOQ"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -180,
+                          "end": 180
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "nLxj9No7Fa736L2wVyh_V": {
+                "chunkId": "cGgEyw0tsQ0wtuURT5KOL",
+                "index": 1,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "JMtr18J8WH9gooe4L7pOQ"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 2
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 90
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 254,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "-hTLI4zLYDNMu6EB5LFDh"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -300,
+                          "end": 300
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 253,
+                          "chunkEnd": 3
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "MlWvS0NkskqjJC6JNi194": {
+                "chunkId": "u22nv2Wc0PWvPwFbPaN3S",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "eYMYadLXtyv_2sV0flCK4",
+                      "index": 1
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "GuTQlW8XOcBMrQUm2ggv2": {
+                "chunkId": "B3S3m9BZd7iFliskHQInx",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "eYMYadLXtyv_2sV0flCK4",
+                      "index": 2
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "y33l9RB5K5U_ADaDmxU46": {
+                "chunkId": "MQOInaK4YhcUvy2UgeKn8",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "ylBStp7LRA3oQsKrCS8Js"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "null"
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 5
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 6,
+                          "chunkEnd": 10
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 11,
+                          "chunkEnd": 15
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 90
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 16,
+                          "chunkEnd": 20
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 90
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 21,
+                          "chunkEnd": 25
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 90
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 26,
+                          "chunkEnd": 110
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 45,
+                          "end": 90
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 195,
+                          "chunkEnd": 111
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 45
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 255,
+                          "chunkEnd": 196
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "hju65O-4qib3RnCWdOqjy": {
+                "chunkId": "DahzGp6WlAEMvPulblb0J",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "9EBB--Bav6P9w2XOF00Qz"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "w7s0G9CKXcy7OSF2edPNL": {
+                "chunkId": "mgEhIRogzbqMnRqQEGKOM",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "O3QSToAmUVgYETxts1Lha"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 0
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 2
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 36,
+                          "chunkEnd": 36
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 3
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 101,
+                          "chunkEnd": 120
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 4
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 121,
+                          "chunkEnd": 140
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "dG6A9Eab-PfE6U5R1RIsK"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 10,
+                          "end": 350
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 1,
+                          "chunkEnd": 35
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "O3QSToAmUVgYETxts1Lha"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "C4F9HrVxoDOa_BiUWBznC": {
+                "chunkId": "63drjEEggeOSfEblRUiYv",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "CW-NI9WTGXXN6kgZq1v-D"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 9
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 10,
+                          "chunkEnd": 14
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 2,
+                          "end": 4
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 16,
+                          "chunkEnd": 18
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "lUve5eNm6R3hkhl4M2qNm"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 3
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 23,
+                          "chunkEnd": 26
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "qscaisgxdyq-PUgd-4AnR"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 53,
+                          "chunkEnd": 52
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "PyX3Rx32jhVnOjd0p-zMh"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 4
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 54,
+                          "chunkEnd": 58
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "nx0Sx0RXkYEMNZUyPan6h"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 72,
+                          "chunkEnd": 73
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "mQnSkAntwF5odpVw7zx9Z": {
+                "chunkId": "VXZGoLmVonzlf-HQGJrTW",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "tShZXiUBM9UmH_av2qrTU",
+                      "index": 0
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 255
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "pClUTN3O7mptp3wkVYJ5v": {
+                "chunkId": "r42_rW4DCXY9v123TpSDS",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "eYMYadLXtyv_2sV0flCK4",
+                      "index": 0
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "dW6iY9GZcDYOdIcsW2O4w": {
+                "chunkId": "yZYS7lfrmAnoZIQSiEMe6",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "lvNXQtXXoEBUdApTF02Yx"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -128.5,
+                          "end": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 32639
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 129.5
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 32640,
+                          "chunkEnd": 65535
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "cmRYtA_L5a03oqHwlp_cd": {
+                "chunkId": "J3ce2Ulj0SmPThRPtm6EL",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "xBNvzIzzf6a-zOoi-wcCi",
+                      "index": 1
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -10,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "gWtShwOQmgBG_kgep_L1g": {
+                "chunkId": "tRsWnLSuXEemTQ3MRoJbD",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "dsQVUIuXX_BCb7d32pEOB"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "rn2zl4vhtPW-Ne5rNdhUQ": {
+                "chunkId": "cWshV5BTTO5bLtFIthKP9",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "EFTWBx36ZNtBU9bIMNdWN"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "PEMtwvzGKYGqyCQ056sOp": {
+                "chunkId": "V3Rwdk0h_c46zT9Fx2g4Q",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "HhxyUR0Rl_mAqyw-wjT1v"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -180,
+                          "end": 180
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 65535,
+                          "chunkEnd": 0
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "8xN_Nysxm29MY_RdjXhHU": {
+                "chunkId": "V3Rwdk0h_c46zT9Fx2g4Q",
+                "index": 1,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "HhxyUR0Rl_mAqyw-wjT1v"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 600
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 90
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 64516,
+                          "chunkEnd": 65535
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "-Bc0ZP5EpIGDq2AfwuPGm"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -300,
+                          "end": 300
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 64515,
+                          "chunkEnd": 601
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "dpW1VUifjfh2BNGOvh4kT": {
+                "chunkId": "QAh65WYHsoRyWJRYLeIbb",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "0HV75XJxh9i_ZlKBbRAjy",
+                      "index": 3
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -45,
+                          "end": 45
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "zNu0xkRYL5Gm2G1D6MzPk": {
+                "chunkId": "9QXjyFKjP9XDRmCBdrw8l",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "0HV75XJxh9i_ZlKBbRAjy",
+                      "index": 1
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -45,
+                          "end": 45
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "1LKSKBPakdmC3ZRTG-j4H": {
+                "chunkId": "cz8J8mndPw_244TokfmXx",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "b5hQdJS603DB5AXTUCZSV"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 0
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1,
+                          "end": 13
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 1,
+                          "chunkEnd": 13
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 14
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 14,
+                          "chunkEnd": 14
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 15,
+                          "end": 27
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 15,
+                          "chunkEnd": 27
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 28
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 28,
+                          "chunkEnd": 28
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 29,
+                          "end": 41
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 29,
+                          "chunkEnd": 41
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 42
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 42,
+                          "chunkEnd": 42
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 43,
+                          "end": 55
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 43,
+                          "chunkEnd": 55
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 56
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 56,
+                          "chunkEnd": 56
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 57,
+                          "end": 69
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 57,
+                          "chunkEnd": 69
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 70
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 70,
+                          "chunkEnd": 70
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 71,
+                          "end": 83
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 71,
+                          "chunkEnd": 83
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 84
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 84,
+                          "chunkEnd": 84
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 85,
+                          "end": 97
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 85,
+                          "chunkEnd": 97
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 98,
+                          "end": 160
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 98,
+                          "chunkEnd": 160
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "nmgReV48fL-2m32-qGsdC"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 161,
+                          "chunkEnd": 163
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 2
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 164,
+                          "chunkEnd": 166
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 3
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 167,
+                          "chunkEnd": 169
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 4
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 170,
+                          "chunkEnd": 172
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 5
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 173,
+                          "chunkEnd": 175
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 6
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 176,
+                          "chunkEnd": 178
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 179,
+                          "chunkEnd": 192
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "_4ORi8HhkK6iMmZE8qx0o"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -300,
+                          "end": 300
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 243,
+                          "chunkEnd": 193
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "6w0LARezio1PSsp2KAy2a"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 5
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 244,
+                          "chunkEnd": 247
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 248,
+                          "chunkEnd": 251
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0.5
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 252,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "vSDVyabEP10JEIZ27O7Ds"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "Bx0xJFlvwcVL_msPbS4cq": {
+                "chunkId": "PfHxGF93D721TzbR5uU2a",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "jPmPFGoXx3rPvMBsmZvEl"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 65535
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "R1SP50S76tAC-4NZ0CTW1": {
+                "chunkId": "hen5-IHPtm6TRKgjCyhmp",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "eYMYadLXtyv_2sV0flCK4",
+                      "index": 3
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "tjf9jdHag7nnJxTYNjHrQ": {
+                "chunkId": "uOxZYD6PbEa7IRecsHc2o",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "lWDcPi2VqGw8XAccHVpTo"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "bool",
+                          "start": false
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 19
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "bool",
+                          "start": true
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 20,
+                          "chunkEnd": 49
+                        }
+                      },
+                      {
+                        "bounds": {
+                          "type": "bool",
+                          "start": true
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 201,
+                          "chunkEnd": 210
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "e_9tDwJWgUFwq86hEE13C"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0.1,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 50,
+                          "chunkEnd": 200
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "BugUBABJXtBkQ_qhkvyW6"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "mappedParam": {
+                      "id": "e_9tDwJWgUFwq86hEE13C"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0.1,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 211,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ],
+                    "unmappedParams": [
+                      {
+                        "parameter": {
+                          "id": "BugUBABJXtBkQ_qhkvyW6"
+                        },
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "bcsfdJ9ttCzgjbgXCN5Vb": {
+                "chunkId": "6t67yQn56oqX0VK8p43Id",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "eLJL_ldyKlJFuo0CGaFd7"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "m7_D2I3ALMemUJ8K2mW_c": {
+                "chunkId": "BEC3ff8mDycC8uAIPBLI1",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "glgQyjt3fdZtFpPB_PsL8"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 65535
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "7ZKiBosIuYYiiHQqKRny1": {
+                "chunkId": "xRJI08ofICXYLh_E5Y1nY",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "T5BZISaYXJ3tjrqShGK5I"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 1
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "l4lZnL0MpybUoAHeKH9G8": {
+                "chunkId": "qfzrGHbvZ1E5js_iDEQQW",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "tShZXiUBM9UmH_av2qrTU",
+                      "index": 1
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": 0,
+                          "end": 255
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "rC8pm2MYQ9Qr_18yJKOl-": {
+                "chunkId": "IGAdxaoqlZ4t3kdTDBac0",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "xBNvzIzzf6a-zOoi-wcCi",
+                      "index": 0
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -10,
+                          "end": 10
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 255
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              }
+            },
+            "conditions": {
+              "U4M2mNqHlLltpmi-41-Na": {
+                "conditionType": "group",
+                "parent": {
+                  "type": "mappingGroup",
+                  "id": "upXxTgMlx_wM4pSc1qN5F"
+                },
+                "match": "any"
+              },
+              "UL2sUZj_eTh_9mpzW2Op6": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "U4M2mNqHlLltpmi-41-Na"
+                },
+                "chunkId": "MQOInaK4YhcUvy2UgeKn8",
+                "chunkStart": 6,
+                "chunkEnd": 10
+              },
+              "4PRjMFz8UK7Bw5B-nvdRr": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "U4M2mNqHlLltpmi-41-Na"
+                },
+                "chunkId": "MQOInaK4YhcUvy2UgeKn8",
+                "chunkStart": 21,
+                "chunkEnd": 25
+              },
+              "iuSIIWTVF4j_PzCi1Gw6h": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "U4M2mNqHlLltpmi-41-Na"
+                },
+                "chunkId": "MQOInaK4YhcUvy2UgeKn8",
+                "chunkStart": 111,
+                "chunkEnd": 255
+              },
+              "3GeBKpcxfJTiNfTeaXNj7": {
+                "conditionType": "group",
+                "parent": {
+                  "type": "mappingGroup",
+                  "id": "nLxj9No7Fa736L2wVyh_V"
+                },
+                "match": "any"
+              },
+              "Ij7qBjaIsiSpBQJAM4ow8": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "3GeBKpcxfJTiNfTeaXNj7"
+                },
+                "chunkId": "MQOInaK4YhcUvy2UgeKn8",
+                "chunkStart": 11,
+                "chunkEnd": 20
+              },
+              "48CH88zKLbQ04-1gQw0y0": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "3GeBKpcxfJTiNfTeaXNj7"
+                },
+                "chunkId": "MQOInaK4YhcUvy2UgeKn8",
+                "chunkStart": 26,
+                "chunkEnd": 110
+              },
+              "NUVxp9RB7vigTHvfMTN7N": {
+                "conditionType": "group",
+                "parent": {
+                  "type": "mappingGroup",
+                  "id": "PEMtwvzGKYGqyCQ056sOp"
+                },
+                "match": "any"
+              },
+              "w6L013uU83gf14aRte8Pq": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "NUVxp9RB7vigTHvfMTN7N"
+                },
+                "chunkId": "5xYtnHbKk0C4DMqzxBavm",
+                "chunkStart": 0,
+                "chunkEnd": 34
+              },
+              "jV9_WoYvdR_fmzIp9mJQv": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "NUVxp9RB7vigTHvfMTN7N"
+                },
+                "chunkId": "5xYtnHbKk0C4DMqzxBavm",
+                "chunkStart": 60,
+                "chunkEnd": 209
+              },
+              "7oN4bXEZJyQXpj4Z49DZm": {
+                "conditionType": "group",
+                "parent": {
+                  "type": "mappingGroup",
+                  "id": "8xN_Nysxm29MY_RdjXhHU"
+                },
+                "match": "any"
+              },
+              "6Kmg-_raJNKzhcXWnNE8B": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "7oN4bXEZJyQXpj4Z49DZm"
+                },
+                "chunkId": "5xYtnHbKk0C4DMqzxBavm",
+                "chunkStart": 35,
+                "chunkEnd": 59
+              },
+              "CW9jCeJuEq0lTxDHYqX0G": {
+                "conditionType": "chunkRef",
+                "parent": {
+                  "type": "condition",
+                  "id": "7oN4bXEZJyQXpj4Z49DZm"
+                },
+                "chunkId": "5xYtnHbKk0C4DMqzxBavm",
+                "chunkStart": 210,
+                "chunkEnd": 255
+              }
+            }
+          }
+        },
+        "structure3DNodes": {
+          "2V3TV1rWlrZ5q4_YaCe_V": {
+            "codexId": "base",
+            "children": [
+              "5t6Y-mPQHgrv9pc6I6QfM"
+            ],
+            "transform": {
+              "type": "trs",
+              "translate": [
+                0,
+                0,
+                0.049
+              ]
+            },
+            "controls": [],
+            "visual": {
+              "quality": "high",
+              "resource": "vC5F0qT5fJxgY_b4lcSYk",
+              "nodeOrSceneName": "base"
+            },
+            "localized": {}
+          },
+          "5t6Y-mPQHgrv9pc6I6QfM": {
+            "codexId": "pan",
+            "parent": "2V3TV1rWlrZ5q4_YaCe_V",
+            "children": [
+              "UIN4x2D9k9gpo8N4egvHC"
+            ],
+            "transform": {
+              "type": "trs",
+              "translate": [
+                0,
+                0,
+                0.2785
+              ]
+            },
+            "controls": [
+              {
+                "type": "rotate",
+                "axis": "z",
+                "commonAxis": "pan",
+                "target": {
+                  "type": "parameter",
+                  "parameter": {
+                    "id": "1puFKM00QPxS2ynHBqEhd"
+                  }
+                }
+              }
+            ],
+            "visual": {
+              "quality": "high",
+              "resource": "vC5F0qT5fJxgY_b4lcSYk",
+              "nodeOrSceneName": "yoke"
+            },
+            "localized": {}
+          },
+          "UIN4x2D9k9gpo8N4egvHC": {
+            "codexId": "tilt",
+            "parent": "5t6Y-mPQHgrv9pc6I6QfM",
+            "children": [],
+            "transform": {
+              "type": "trs",
+              "translate": [
+                0,
+                0,
+                0.1065
+              ]
+            },
+            "controls": [
+              {
+                "type": "rotate",
+                "axis": "x",
+                "commonAxis": "tilt",
+                "target": {
+                  "type": "parameter",
+                  "parameter": {
+                    "id": "lvNXQtXXoEBUdApTF02Yx"
+                  }
+                }
+              }
+            ],
+            "visual": {
+              "quality": "high",
+              "resource": "vC5F0qT5fJxgY_b4lcSYk",
+              "nodeOrSceneName": "head"
+            },
+            "localized": {}
+          }
+        },
+        "controlGroupsStructures": {},
+        "controlGroups": {},
+        "localizations": {
+          "5gvqe8arFv-pK5yKLk6ct": {
+            "strings": {
+              "en-GB": "Colour Wheel Random Split Step",
+              "en-US": "Color Wheel Random Split Step"
+            },
+            "exportKey": "color_wheel_random_split_step"
+          },
+          "sGx9sHH7M2uW3dVOsfKW-": {
+            "strings": {
+              "en-GB": "Random Colour Wave",
+              "en-US": "Random Color Wave"
+            },
+            "exportKey": "random_color_wave"
+          },
+          "2KfF_MJ5iZ2rct2XzwIwu": {
+            "strings": {
+              "en-GB": "Synchronised: all fixtures start FX cycles at same time",
+              "en-US": "Synchronized: all fixtures start FX cycles at same time"
+            },
+            "exportKey": "macro_sync_long"
+          },
+          "2vbN5k1SDdcC65u0lEp0K": {
+            "strings": {
+              "en-GB": "Colour Wheel Shaker",
+              "en-US": "Color Wheel Shaker"
+            },
+            "exportKey": "color_wheel_shaker"
+          },
+          "NEjcVelLUQvH17PZVN_0P": {
+            "strings": {
+              "en-GB": "The percentage insertion of the colour temperature control flags",
+              "en-US": "The percentage insertion of the color temperature control flags"
+            },
+            "exportKey": "color_ctc_description"
+          },
+          "d6gTD9bsKXOmM5DZifjEO": {
+            "strings": {
+              "en-GB": "Random Colours",
+              "en-US": "Random Colors"
+            },
+            "exportKey": "random_colors"
+          },
+          "MGeGdCUEJguBDkhoVzl7m": {
+            "strings": {
+              "en-GB": "Synchronised",
+              "en-US": "Synchronized"
+            },
+            "exportKey": "macro_sync"
+          },
+          "ICcyzgpKX9GNbm6fWbObc": {
+            "strings": {
+              "en-GB": "Random Colour Step",
+              "en-US": "Random Color Step"
+            },
+            "exportKey": "random_color_step"
+          },
+          "0E3ueHrU64O-VHlTDV9sn": {
+            "strings": {
+              "en-GB": "Colour Temperature Control",
+              "en-US": "Color Temperature Control"
+            },
+            "exportKey": "color_ctc_name"
+          },
+          "n_2HUjwpSlkOF4pZeQHuP": {
+            "strings": {
+              "en-GB": "Reset colour only",
+              "en-US": "Reset color only"
+            },
+            "exportKey": "reset_color_long"
+          },
+          "O65xtqNu3i0RmZipH6pAo": {
+            "strings": {
+              "en-GB": "Colour Wheel Split Step",
+              "en-US": "Color Wheel Split Step"
+            },
+            "exportKey": "color_wheel_split_step"
+          },
+          "QtJVAgvvbXYhPbjiQHCGH": {
+            "strings": {
+              "en-GB": "Colour Wheel All Step",
+              "en-US": "Color Wheel All Step"
+            },
+            "exportKey": "color_wheel_all_step"
+          },
+          "oTEn94B9LV0bARj4SgQ3X": {
+            "strings": {
+              "en-GB": "Reset Colour",
+              "en-US": "Reset Color"
+            },
+            "exportKey": "reset_color"
+          },
+          "-t3_t6llgifHXSQxgPC0j": {
+            "strings": {
+              "en-GB": "Colour Wheel Full Step",
+              "en-US": "Color Wheel Full Step"
+            },
+            "exportKey": "color_wheel_full_step"
+          },
+          "eSxqjXBaTs6NqRV5T8O8W": {
+            "strings": {
+              "en-US": "Rate"
+            },
+            "exportKey": "macro_rate_name"
+          },
+          "gT118P37NgzSTET2lnGRV": {
+            "strings": {
+              "en-US": "Linear"
+            },
+            "exportKey": "linear_curve"
+          },
+          "KqnsJleJ75XeoroKW0dm9": {
+            "strings": {
+              "en-US": "The rate of change from one full gobo to the next over a sequential series of gobos."
+            },
+            "exportKey": "gobo_select_cycle_fixed_description"
+          },
+          "KRvjG_tQck0-ZbZDq9dtN": {
+            "strings": {
+              "en-US": "Gobo X-fade"
+            },
+            "exportKey": "gobo_x-fade"
+          },
+          "NgFl1GH_B9y1sLmM1d0JY": {
+            "strings": {
+              "en-US": "Fan Mode"
+            },
+            "exportKey": "physical_fan_mode_name"
+          },
+          "chIUM6cO0FPeBbSbgOj9y": {
+            "strings": {
+              "en-US": "Grass Lines"
+            },
+            "exportKey": "grass_lines"
+          },
+          "JWCl-0NeqmHI-ZppJkzzy": {
+            "strings": {
+              "en-US": "Inv Sq Law"
+            },
+            "exportKey": "inv_sq_law_curve"
+          },
+          "FKZ-PKSUqc76FNIetsFg1": {
+            "strings": {
+              "en-US": "Movie Flicker"
+            },
+            "exportKey": "movie_flicker"
+          },
+          "aaZheHgBN6vHeZXkpCsoU": {
+            "strings": {
+              "en-US": "The rotational offset of a gobo around a single axis."
+            },
+            "exportKey": "gobo_rotate_offset_description"
+          },
+          "AlKecSLxW1p_tDu7WWfX7": {
+            "strings": {
+              "en-US": "Tungsten Emulation Off"
+            },
+            "exportKey": "tungsten_emulation_off_long"
+          },
+          "6m4g_gT3URkQO63HPoR9H": {
+            "strings": {
+              "en-US": "Cycle Fixed"
+            },
+            "exportKey": "gobo_select_cycle_fixed_name"
+          },
+          "NJKXmb9KYwTtSMz0F6CRR": {
+            "strings": {
+              "en-US": "Fire"
+            },
+            "exportKey": "fire"
+          },
+          "dJQ3VwldpozmLUAOOR6yx": {
+            "strings": {
+              "en-US": "An image representing an animation wheel."
+            },
+            "exportKey": "animation_image_description"
+          },
+          "OKlptyoRumUGMYqXiICmF": {
+            "strings": {
+              "en-US": "RGB Step"
+            },
+            "exportKey": "rgb_step"
+          },
+          "WhAZf8WAMjwVO-BSM8gz3": {
+            "strings": {
+              "en-US": "Shake Rate"
+            },
+            "exportKey": "gobo_rotate_shake_rate_name"
+          },
+          "XMKwMHf-18KZ9FrmWIP8h": {
+            "strings": {
+              "en-US": "S"
+            },
+            "exportKey": "s_curve"
+          },
+          "9FiDXnqBHc-vortKjl3f6": {
+            "strings": {
+              "en-US": "Triple Strobe"
+            },
+            "exportKey": "triple_strobe"
+          },
+          "4HMSJndxkcvONaJGvS5D7": {
+            "strings": {
+              "en-US": "Intensity Pulse"
+            },
+            "exportKey": "intensity_pulse"
+          },
+          "q0oPUHW1R2CU7F1o2U6BK": {
+            "strings": {
+              "en-US": "Limbo/Crystal in holder 62325152"
+            },
+            "exportKey": "limbo_crystal_extended"
+          },
+          "N6zySZlkuY_EbadszPEEE": {
+            "strings": {
+              "en-US": "Higgs 5090916"
+            },
+            "exportKey": "higgs_extended"
+          },
+          "y2HA_pD_xkES4LtkzUrwE": {
+            "strings": {
+              "en-US": "Mix To White Wave"
+            },
+            "exportKey": "mix_to_white_wave"
+          },
+          "fzdm1kYPrNl7MCHyd9VvU": {
+            "strings": {
+              "en-US": "Random Level"
+            },
+            "exportKey": "random_level"
+          },
+          "bBPYTMAdwqP9ruunNfITB": {
+            "strings": {
+              "en-US": "The operating mode of a device."
+            },
+            "exportKey": "physical_reset_description"
+          },
+          "xBVTOKXxPq7tZo5VlIkqh": {
+            "strings": {
+              "en-US": "Random Bold"
+            },
+            "exportKey": "random_bold"
+          },
+          "ZGo1d-y33tVFOYwDW9-Uj": {
+            "strings": {
+              "en-US": "Med Fan/Reg Intens"
+            },
+            "exportKey": "med_fan_regulated_intensity"
+          },
+          "WJ6tHV80gMcoELQZb5a9C": {
+            "strings": {
+              "en-US": "No function (disables calibration)"
+            },
+            "exportKey": "no_function_long"
+          },
+          "59ncsXTHK7A2_9oYHfAqB": {
+            "strings": {
+              "en-US": "Rainbow Step"
+            },
+            "exportKey": "rainbow_step"
+          },
+          "MobtZcdFJJZ40Br59O_KH": {
+            "strings": {
+              "en-US": "The continous rotation of an animation wheel around a single axis."
+            },
+            "exportKey": "effects_animation_rotate_spin_description"
+          },
+          "VN51IvkuvaVj3SEHFIZyk": {
+            "strings": {
+              "en-US": "Blue"
+            },
+            "exportKey": "blue"
+          },
+          "Zrq03R26fq5BmfOKRBOos": {
+            "strings": {
+              "en-US": "An image representing a gobo/template."
+            },
+            "exportKey": "gobo_image_description"
+          },
+          "LUyG3xZpdDmapyCYvBSsV": {
+            "strings": {
+              "en-US": "The mapping of input to power output."
+            },
+            "exportKey": "lamp_dim_curve_description"
+          },
+          "NevWd4XRcYFz3MVnsCSlc": {
+            "strings": {
+              "en-US": "The mimicking of another type of light source."
+            },
+            "exportKey": "lamp_emulation_description"
+          },
+          "9322g0rf3wc0Xe8KmJPAz": {
+            "strings": {
+              "en-US": "Limbo/Crystal in holder"
+            },
+            "exportKey": "limbo_crystal"
+          },
+          "QB9n9ek2MNHNP5COSJXKc": {
+            "strings": {
+              "en-US": "Reg Fan/Fixed Intens"
+            },
+            "exportKey": "regulated_fan_fixed_intensity"
+          },
+          "n0W3w5ywT4lrVloVZSETt": {
+            "strings": {
+              "en-US": "Inverse square law dimming curve"
+            },
+            "exportKey": "inv_sq_law_curve_long"
+          },
+          "U2O7weHve5Q-SZ8WCdeGO": {
+            "strings": {
+              "en-US": "Animotion"
+            },
+            "exportKey": "animotion"
+          },
+          "mDvMvnv4ksGxqmwDTztnc": {
+            "strings": {
+              "en-US": "Iris Ramp"
+            },
+            "exportKey": "iris_ramp"
+          },
+          "ZrbqssAZ6Dy9h2oDYU5gj": {
+            "strings": {
+              "en-US": "Display On"
+            },
+            "exportKey": "display_on"
+          },
+          "pz85IG3o3HGkuezbc5Dj8": {
+            "strings": {
+              "en-US": "Rainbow Pulse"
+            },
+            "exportKey": "rainbow_pulse"
+          },
+          "aMpD0qKJ-a10GslIL09-u": {
+            "strings": {
+              "en-US": "Gobo Twist"
+            },
+            "exportKey": "gobo_twist"
+          },
+          "Yjwm_cBGPwj0vWbQk-47W": {
+            "strings": {
+              "en-US": "The angle at which the animation crosses a source of light."
+            },
+            "exportKey": "effects_animation_incline_angle_description"
+          },
+          "2dbOMQdkGByFIBtWIWnYs": {
+            "strings": {
+              "en-US": "Focal Distance"
+            },
+            "exportKey": "shape_zoom_focal_distance_name"
+          },
+          "e4eVRRsjFVp3HQyp_Sp9O": {
+            "strings": {
+              "en-US": "Congo/Red"
+            },
+            "exportKey": "congo_red"
+          },
+          "fQ6LnYnsaQBQWvj6VB3BH": {
+            "strings": {
+              "en-US": "Random start (FX 1 adjust controls overall speed)"
+            },
+            "exportKey": "macro_random_start_long"
+          },
+          "O80sVmjZNDYkqhuByT5x8": {
+            "strings": {
+              "en-US": "Green"
+            },
+            "exportKey": "green"
+          },
+          "nM_C6Ly75vdQMoB3cwzqR": {
+            "strings": {
+              "en-US": "Tungsten Emulation On"
+            },
+            "exportKey": "tungsten_emulation_on_long"
+          },
+          "e94LlvwxwYTvP633UTh1k": {
+            "strings": {
+              "en-US": "The focal distance of a source of light."
+            },
+            "exportKey": "shape_zoom_focal_distance_description"
+          },
+          "55nR21Ane7z3GsSwmwHkJ": {
+            "strings": {
+              "en-US": "Hot And Cold"
+            },
+            "exportKey": "hot_and_cold"
+          },
+          "-UInWlopERnTg7duU2_m_": {
+            "strings": {
+              "en-US": "The phase offset between devices executing the macro."
+            },
+            "exportKey": "macro_offset_description"
+          },
+          "JN68Wiz1Tf2mLnLBCLBCq": {
+            "strings": {
+              "en-US": "Magenta"
+            },
+            "exportKey": "magenta"
+          },
+          "DqPiPvFzQhFEjMtqmw1sX": {
+            "strings": {
+              "en-US": "Display Off"
+            },
+            "exportKey": "display_off"
+          },
+          "Zn7xiqWKW14_uGZ7Lr4qP": {
+            "strings": {
+              "en-US": "Mix To White Step"
+            },
+            "exportKey": "mix_to_white_step"
+          },
+          "zq0cvEIBiDh-XP3k-u6H7": {
+            "strings": {
+              "en-US": "Zoom Ramp"
+            },
+            "exportKey": "zoom_ramp"
+          },
+          "ppJ_b-3PQ_rwZv3ocP-Tc": {
+            "strings": {
+              "en-US": "Animation Image"
+            },
+            "exportKey": "animation_image"
+          },
+          "ivVtpAkKB5xfO4Ngb9Ucl": {
+            "strings": {
+              "en-US": "Ice"
+            },
+            "exportKey": "ice"
+          },
+          "EgwQ6r1jXCb1ShVsJzolJ": {
+            "strings": {
+              "en-US": "Iris Step"
+            },
+            "exportKey": "iris_step"
+          },
+          "qbnU7cvVseZetF4V-SHmI": {
+            "strings": {
+              "en-US": "Linear dimming curve"
+            },
+            "exportKey": "linear_curve_long"
+          },
+          "cgS5EFoBVFu4sJRhzeMLQ": {
+            "strings": {
+              "en-US": "Orange/Magenta"
+            },
+            "exportKey": "orange_magenta"
+          },
+          "-SGVZCU4a55j1Lfl41hqT": {
+            "strings": {
+              "en-US": "RGB Wave"
+            },
+            "exportKey": "rgb_wave"
+          },
+          "qaEwX1fhm6EtLoYtmVcZj": {
+            "strings": {
+              "en-US": "Shakey Dimmers"
+            },
+            "exportKey": "shakey_dimmers"
+          },
+          "4cT_aOdfaqlyNXIDl9kvF": {
+            "strings": {
+              "en-US": "Select Fixed Gobo 3"
+            },
+            "exportKey": "select_fixed_gobo_3"
+          },
+          "gdAq_CaSkpY5zBiXEZ3JQ": {
+            "strings": {
+              "en-US": "Reset beam only"
+            },
+            "exportKey": "reset_beam_long"
+          },
+          "tIOuDTXbp9bLEs9Qsrgf0": {
+            "strings": {
+              "en-US": "Zoom Wave"
+            },
+            "exportKey": "zoom_wave"
+          },
+          "XfiUECecfj31-0sU2XFAp": {
+            "strings": {
+              "en-US": "Negative Pulse"
+            },
+            "exportKey": "negative_pulse"
+          },
+          "jKxCWHXG-6C3yEXDk1-MV": {
+            "strings": {
+              "en-US": "No Sync"
+            },
+            "exportKey": "no_sync"
+          },
+          "gWSD-CvZQpmk-pH9s7tD_": {
+            "strings": {
+              "en-US": "Reset Beam"
+            },
+            "exportKey": "reset_beam"
+          },
+          "CCIs4xz5isMi6lxr_SEgI": {
+            "strings": {
+              "en-US": "Magenta/Congo"
+            },
+            "exportKey": "magenta_congo"
+          },
+          "CD9xKhWIZ2IoJLJeOF45c": {
+            "strings": {
+              "en-US": "Spin"
+            },
+            "exportKey": "spin"
+          },
+          "uPWnedBYhGaakTjAr-JuW": {
+            "strings": {
+              "en-US": "Low fan speed, regulated light output intensity"
+            },
+            "exportKey": "low_fan_regulated_intensity_long"
+          },
+          "iWmDXpl1VAp2fCsCLwSYD": {
+            "strings": {
+              "en-US": "Random Subtle"
+            },
+            "exportKey": "random_subtle"
+          },
+          "bl1j3Xk0ZjBCnU3Q51cFw": {
+            "strings": {
+              "en-US": "Thunderstorm"
+            },
+            "exportKey": "thunderstorm"
+          },
+          "0FoLzKJ5cqbEZA_kuFbP2": {
+            "strings": {
+              "en-US": "Patch It 509091"
+            },
+            "exportKey": "patch_it_extended"
+          },
+          "Vsk6Z7R97yaRRQHrFfsxh": {
+            "strings": {
+              "en-US": "Turn off control panel display"
+            },
+            "exportKey": "display_off_long"
+          },
+          "s0iEz65BqsqFKDcUD21bI": {
+            "strings": {
+              "en-US": "Angle"
+            },
+            "exportKey": "angle"
+          },
+          "0jiZ8YnNXH12S618_6ssS": {
+            "strings": {
+              "en-US": "Regulated fan speed, fixed light output intensity"
+            },
+            "exportKey": "regulated_fan_fixed_intensity_long"
+          },
+          "w2RSF2YmVYxQIUEELKFQA": {
+            "strings": {
+              "en-US": "Low Fan/Reg Intens"
+            },
+            "exportKey": "low_fan_regulated_intensity"
+          },
+          "j2qo50pbW40uqCTYUzhyW": {
+            "strings": {
+              "en-US": "Red/Open"
+            },
+            "exportKey": "red_open"
+          },
+          "OTYAD4GR3KkITGANicxmX": {
+            "strings": {
+              "en-US": "CMY Wave"
+            },
+            "exportKey": "cmy_wave"
+          },
+          "GhYqigttTGobuP4ICDy6U": {
+            "strings": {
+              "en-US": "CMY Step"
+            },
+            "exportKey": "cmy_step"
+          },
+          "n9L68hZainSvMgwrsYKGf": {
+            "strings": {
+              "en-US": "Pounce"
+            },
+            "exportKey": "pounce"
+          },
+          "W9NS8n17puvZiZ3336W1C": {
+            "strings": {
+              "en-US": "Random Dimmers"
+            },
+            "exportKey": "random_dimmers"
+          },
+          "VXUVFZZzkuRuekWcZK26b": {
+            "strings": {
+              "en-US": "The rate of oscillation of a selected gobo around a single axis."
+            },
+            "exportKey": "gobo_rotate_shake_rate_description"
+          },
+          "6yAjuGteMvUrGWxG5XZnL": {
+            "strings": {
+              "en-US": "Red White Blue Wave"
+            },
+            "exportKey": "red_white_blue_wave"
+          },
+          "QUgzMDWYS_YZ0cPq5exui": {
+            "strings": {
+              "en-US": "Zoom Step"
+            },
+            "exportKey": "zoom_step"
+          },
+          "jyIDhtTE5d7ycEzJ2zO3w": {
+            "strings": {
+              "en-US": "Dim Curve"
+            },
+            "exportKey": "lamp_dim_curve_name"
+          },
+          "NELHVgJ98qbCG7oM5Y4vh": {
+            "strings": {
+              "en-US": "Grass Lines 5090919"
+            },
+            "exportKey": "grass_lines_extended"
+          },
+          "4L-VK6ZU0GoZnRaSxvfrn": {
+            "strings": {
+              "en-US": "Broken Marble"
+            },
+            "exportKey": "broken_marble"
+          },
+          "cn3tQf7cASSJxEOO7sHdN": {
+            "strings": {
+              "en-US": "Patch It"
+            },
+            "exportKey": "patch_it"
+          },
+          "tuYKybDbhZZltFf7eebpW": {
+            "strings": {
+              "en-US": "RGB Pulse"
+            },
+            "exportKey": "rgb_pulse"
+          },
+          "ok54WSNlg7cN-G5JAHDdB": {
+            "strings": {
+              "en-US": "Medium fan speed, regulated light output intensity"
+            },
+            "exportKey": "med_fan_regulated_intensity_long"
+          },
+          "DVM8_cOc5du5oSO_SBYRR": {
+            "strings": {
+              "en-US": "Red White Blue Step"
+            },
+            "exportKey": "red_white_blue_step"
+          },
+          "vHKzZsddLXy8C-4GXe-Zu": {
+            "strings": {
+              "en-US": "Ultra-low fan speed, regulated light output intensity"
+            },
+            "exportKey": "ultra_low_fan_regulated_intensity_long"
+          },
+          "LciXy53JqC5A0J4hSeWt-": {
+            "strings": {
+              "en-US": "Water Gobo"
+            },
+            "exportKey": "water_gobo"
+          },
+          "2NAewX_y9n7i-hRX3EyQ6": {
+            "strings": {
+              "en-US": "Select Fixed Gobo 1"
+            },
+            "exportKey": "select_fixed_gobo_1"
+          },
+          "xE2CrXZ5e9ZLYik2ohNl6": {
+            "strings": {
+              "en-US": "Select Fixed Gobo 7"
+            },
+            "exportKey": "select_fixed_gobo_7"
+          },
+          "DqR0C4TYJdGCfuAEblhYC": {
+            "strings": {
+              "en-US": "Random Mix Pulse"
+            },
+            "exportKey": "random_mix_pulse"
+          },
+          "Me5xGbhmRhaCUgIORT46W": {
+            "strings": {
+              "en-US": "The rotational offset of an animation wheel around a single axis."
+            },
+            "exportKey": "effects_animation_rotate_offset_description"
+          },
+          "GLjvv-PVSR4wRnvMi17Hf": {
+            "strings": {
+              "en-US": "The angle of the frame relative to its default plane of insertion."
+            },
+            "exportKey": "shape_frame_angle_description"
+          },
+          "ujY3NmEWK4U41qHWSAlrt": {
+            "strings": {
+              "en-US": "The rotational offset of a framing module around a single axis."
+            },
+            "exportKey": "shape_frame_rotate_offset_description"
+          },
+          "8QA9VqNMUL83ZkFkOR8ZC": {
+            "strings": {
+              "en-US": "Gobo Image"
+            },
+            "exportKey": "gobo_image"
+          },
+          "To2GBUrswW0k2qXVSCi_x": {
+            "strings": {
+              "en-US": "Broken Marble 5090918"
+            },
+            "exportKey": "broken_marble_extended"
+          },
+          "6C9CYVcOidZRyaqeoFrVL": {
+            "strings": {
+              "en-US": "Pin To Flood"
+            },
+            "exportKey": "pin_to_flood"
+          },
+          "MhQDX1z4a6LEGA6Cudi9i": {
+            "strings": {
+              "en-US": "The proportion of the diameter of the beam which is covered by the frost."
+            },
+            "exportKey": "effects_frost_insert_description"
+          },
+          "LlFqC9E-0Stai71nHDqF-": {
+            "strings": {
+              "en-US": "The operating mode of a device fan."
+            },
+            "exportKey": "physical_fan_mode_description"
+          },
+          "lgsTzxQJrEqSlJ25RdO-K": {
+            "strings": {
+              "en-US": "Turn on control panel display"
+            },
+            "exportKey": "display_on_long"
+          },
+          "H-DznJwPKg4Md_Oo5Nk4O": {
+            "strings": {
+              "en-US": "MAC Encore Performance CLD"
+            },
+            "exportKey": "device_description"
+          },
+          "xIy8IKoh3_nXQeGSviK1h": {
+            "strings": {
+              "en-US": "No Func"
+            },
+            "exportKey": "no_function"
+          },
+          "mALjjE27kTs4yb29uJGox": {
+            "strings": {
+              "en-US": "Electric Arc"
+            },
+            "exportKey": "electric_arc"
+          },
+          "IzuFyBnvgXQA1dMbI9-4r": {
+            "strings": {
+              "en-US": "S-curve dimming curve"
+            },
+            "exportKey": "s_curve_long"
+          },
+          "AlXfdznmFeZKMroZOp0Lq": {
+            "strings": {
+              "en-US": "Cross Chase"
+            },
+            "exportKey": "cross_chase"
+          },
+          "SYZ7U8Juu-4zsBIGd6IpP": {
+            "strings": {
+              "en-US": "Intensity Step"
+            },
+            "exportKey": "intensity_step"
+          },
+          "-_LKK2mR9geqmhFeclLv7": {
+            "strings": {
+              "en-US": "Fire Gobo"
+            },
+            "exportKey": "fire_gobo"
+          },
+          "4fvtC8cj91axCj7hCueHp": {
+            "strings": {
+              "en-US": "The continuous rotation of a gobo around a single axis."
+            },
+            "exportKey": "gobo_rotate_spin_description"
+          },
+          "Pa-cEoyDkP5--ezC2_yy2": {
+            "strings": {
+              "en-US": "Open/Blue"
+            },
+            "exportKey": "open_blue"
+          },
+          "Bz3YNGgIeZAl58oYaDV4l": {
+            "strings": {
+              "en-US": "Sq Law"
+            },
+            "exportKey": "sq_law_curve"
+          },
+          "wGjBTv-tx-Rm3KNhKoIhd": {
+            "strings": {
+              "en-US": "Blue/Green"
+            },
+            "exportKey": "blue_green"
+          },
+          "y8d_qGL1K0HBTLQzFkY7S": {
+            "strings": {
+              "en-US": "No Fx"
+            },
+            "exportKey": "no_fx"
+          },
+          "8aAsc78OMSUoGukH_VBxf": {
+            "strings": {
+              "en-US": "Milling Around"
+            },
+            "exportKey": "milling_around"
+          },
+          "rl2mRB8ik63GyV8bQUrBM": {
+            "strings": {
+              "en-US": "Select Fixed Gobo 2"
+            },
+            "exportKey": "select_fixed_gobo_2"
+          },
+          "01N1teWainRyREF5B6oFY": {
+            "strings": {
+              "en-US": "Fade Spin Gobo Zoom"
+            },
+            "exportKey": "fade_spin_gobo_zoom"
+          },
+          "nThuFeUxrVXMpXvhHlPIy": {
+            "strings": {
+              "en-US": "The frequency of execution of the macro."
+            },
+            "exportKey": "macro_rate_description"
+          },
+          "Qf68PhJXffCVSWTaNAiES": {
+            "strings": {
+              "en-US": "Red"
+            },
+            "exportKey": "red"
+          },
+          "sR4O2Hf2rsKD6waUU6mE5": {
+            "strings": {
+              "en-US": "Green/Orange"
+            },
+            "exportKey": "green_orange"
+          },
+          "vyaJDvZJsZ6tipnraQuBa": {
+            "strings": {
+              "en-US": "Mix To White Pulse"
+            },
+            "exportKey": "mix_to_white_pulse"
+          },
+          "BTS6oVuO6qNYSiAWtbOqX": {
+            "strings": {
+              "en-US": "Reset P/T"
+            },
+            "exportKey": "reset_pan_tilt"
+          },
+          "zGCMRA8eZhx7-aG3tCcpV": {
+            "strings": {
+              "en-US": "Irish Pulse"
+            },
+            "exportKey": "irish_pulse"
+          },
+          "RTH8v5ktjdLxi5IE6uTcI": {
+            "strings": {
+              "en-US": "The selection of a pre-programed sequence."
+            },
+            "exportKey": "macro_program_description"
+          },
+          "MxzvjBsZ3Gl9fcTUh_A4J": {
+            "strings": {
+              "en-US": "Congo"
+            },
+            "exportKey": "congo"
+          },
+          "VWM9N2weQcM6QsbaYEO_j": {
+            "strings": {
+              "en-US": "Offset"
+            },
+            "exportKey": "offset"
+          },
+          "oscw_xzVIp1aqljzGNdmw": {
+            "strings": {
+              "en-US": "The proportion of the diameter of the beam which is covered by the frame."
+            },
+            "exportKey": "shape_frame_insert_description"
+          },
+          "j97MmkM6UxZiEdM6dZRP9": {
+            "strings": {
+              "en-US": "Tick Tock"
+            },
+            "exportKey": "tick_tock"
+          },
+          "hQJEMDIJl9_Avf2L1QVpA": {
+            "strings": {
+              "en-US": "Intensity Sine Wave"
+            },
+            "exportKey": "intensity_sine_wave"
+          },
+          "0Vo_oEaNrBxOYwYyD9PFA": {
+            "strings": {
+              "en-US": "Up Flash"
+            },
+            "exportKey": "up_flash"
+          },
+          "CwYHM8P3VwOr0eExQjFZD": {
+            "strings": {
+              "en-US": "Double Strobe"
+            },
+            "exportKey": "double_strobe"
+          },
+          "0v7G-qpfqzC31WMGSVXls": {
+            "strings": {
+              "en-US": "Positive Pulse"
+            },
+            "exportKey": "positive_pulse"
+          },
+          "CreXnJOJA9KYvryHWCTQq": {
+            "strings": {
+              "en-US": "Random Size Step"
+            },
+            "exportKey": "random_size_step"
+          },
+          "CTzzpxsnOQmpqhAlI_R1q": {
+            "strings": {
+              "en-US": "Zoom Fades"
+            },
+            "exportKey": "zoom_fades"
+          },
+          "E0lQC3ZFfQVm3Ntfgpu7A": {
+            "strings": {
+              "en-US": "The position within a series of gobos."
+            },
+            "exportKey": "gobo_select_index_description"
+          },
+          "dJPj9TnrVsu23B4MQqsdT": {
+            "strings": {
+              "en-US": "The field angle of a source of light."
+            },
+            "exportKey": "shape_zoom_field_angle_description"
+          },
+          "n3TW9Fp-OJELBXORgUQwP": {
+            "strings": {
+              "en-US": "Select Fixed Gobo 4"
+            },
+            "exportKey": "select_fixed_gobo_4"
+          },
+          "EaWJbp9tzgpZiyITOsdL0": {
+            "strings": {
+              "en-US": "Expand Twist"
+            },
+            "exportKey": "expand_twist"
+          },
+          "-hOYPEDYCrK7QvQ50GlwZ": {
+            "strings": {
+              "en-US": "Reset pan and tilt only"
+            },
+            "exportKey": "reset_pan_tilt_long"
+          },
+          "aq4kgBiEaJeDnicMN6_TM": {
+            "strings": {
+              "en-US": "Index"
+            },
+            "exportKey": "gobo_select_index_name"
+          },
+          "0up34TkZ435n1cGfLBSKK": {
+            "strings": {
+              "en-US": "Full Fan/Reg Intens"
+            },
+            "exportKey": "full_fan_regulated_intensity"
+          },
+          "xrZsPmjqRh5YAu0s3PrLj": {
+            "strings": {
+              "en-US": "Full fan speed, regulated light output intensity"
+            },
+            "exportKey": "full_fan_regulated_intensity_long"
+          },
+          "Kfcxl0ZyBdVrAMMFH3Mzp": {
+            "strings": {
+              "en-US": "Reset"
+            },
+            "exportKey": "reset"
+          },
+          "x3ijEyted67UcT-la8H5t": {
+            "strings": {
+              "en-US": "Reset entire fixture"
+            },
+            "exportKey": "reset_fixture_long"
+          },
+          "vDUJJCAiwRDKC6_Qx86jv": {
+            "strings": {
+              "en-US": "Center Out Chase"
+            },
+            "exportKey": "center_out_chase"
+          },
+          "HkQZRBZZt7X4WHj6UlDnK": {
+            "strings": {
+              "en-US": "Random Size Wave"
+            },
+            "exportKey": "random_size_wave"
+          },
+          "Lw6nMPk4XKh44LUilXlSu": {
+            "strings": {
+              "en-US": "Select Fixed Gobo 5"
+            },
+            "exportKey": "select_fixed_gobo_5"
+          },
+          "srVIgzDkt0BiR63xaDeW2": {
+            "strings": {
+              "en-US": "XLow Fan/Reg Intens"
+            },
+            "exportKey": "ultra_low_fan_regulated_intensity"
+          },
+          "DP2J-9FRe9zKLEV1vNi-Q": {
+            "strings": {
+              "en-US": "Rings In Out"
+            },
+            "exportKey": "rings_in_out"
+          },
+          "eN2T61mcLi-7jQUDvCAyO": {
+            "strings": {
+              "en-US": "Welding"
+            },
+            "exportKey": "welding"
+          },
+          "XKeg_lC7ED9fCU-IlzZxh": {
+            "strings": {
+              "en-US": "Select Fixed Gobo 6"
+            },
+            "exportKey": "select_fixed_gobo_6"
+          },
+          "f_KNiFl7aP6B9Kh6jnbuI": {
+            "strings": {
+              "en-US": "Expand Twist Fade"
+            },
+            "exportKey": "expand_twist_fade"
+          },
+          "x7rihkT6Vcj6fMXtLjw3O": {
+            "strings": {
+              "en-US": "CMY Pulse"
+            },
+            "exportKey": "cmy_pulse"
+          },
+          "gnCEbQn-ddf3txyakACc8": {
+            "strings": {
+              "en-US": "Tungst Emul On"
+            },
+            "exportKey": "tungsten_emulation_on"
+          },
+          "mL1KwTbWZTV-hiXvUmIgV": {
+            "strings": {
+              "en-US": "Higgs"
+            },
+            "exportKey": "higgs"
+          },
+          "hyqa9Xo83tLZmxD0M8EiL": {
+            "strings": {
+              "en-US": "Rainbow Wave"
+            },
+            "exportKey": "rainbow_wave"
+          },
+          "DJkSCIz3oJYu6pzzEHfAR": {
+            "strings": {
+              "en-US": "Open"
+            },
+            "exportKey": "open"
+          },
+          "JhUTS5yD7R1kPMbfTIf_2": {
+            "strings": {
+              "en-US": "Random Mix Step"
+            },
+            "exportKey": "random_mix_step"
+          },
+          "P6N-pG9ag6e4-wA0gjxom": {
+            "strings": {
+              "en-US": "Splash"
+            },
+            "exportKey": "splash"
+          },
+          "G5iSwX6fgAYE2qgiIdm5h": {
+            "strings": {
+              "en-US": "Thunderstorm Atomic"
+            },
+            "exportKey": "thunderstorm_atomic"
+          },
+          "OPsK9FV76Vj7Lx4QxQuF9": {
+            "strings": {
+              "en-US": "Random Start"
+            },
+            "exportKey": "macro_random_start"
+          },
+          "z2dr9XsR7lW9dzwNiBgav": {
+            "strings": {
+              "en-US": "Insert"
+            },
+            "exportKey": "insert"
+          },
+          "Z21qm2Ew0gA-mr2eUNJBg": {
+            "strings": {
+              "en-US": "The proportion of the radius of the beam which is covered by the iris."
+            },
+            "exportKey": "shape_iris_insert_description"
+          },
+          "TYEiInmGRXQ3wPgUu48_4": {
+            "strings": {
+              "en-US": "Warm And Fuzzy"
+            },
+            "exportKey": "warm_and_fuzzy"
+          },
+          "L-s19zhBGT9D35FGmB3qV": {
+            "strings": {
+              "en-US": "Square law dimming curve"
+            },
+            "exportKey": "sq_law_curve_long"
+          },
+          "UYIDZvqdC1VPfgwI_c9RR": {
+            "strings": {
+              "en-US": "Program"
+            },
+            "exportKey": "macro_program_name"
+          },
+          "ALWk5jxGqr8R3iWu6XYQY": {
+            "strings": {
+              "en-US": "Random Duration"
+            },
+            "exportKey": "random_duration"
+          },
+          "EQXXzk9yIMOxyTw0xO_Vo": {
+            "strings": {
+              "en-US": "Orange"
+            },
+            "exportKey": "orange"
+          },
+          "19m_4x4CxJmtSTFqVeBdW": {
+            "strings": {
+              "en-US": "Water"
+            },
+            "exportKey": "water"
+          },
+          "MALxxPo4Dc3hKm6yUpKPq": {
+            "strings": {
+              "en-US": "Field Angle"
+            },
+            "exportKey": "shape_zoom_field_angle_name"
+          },
+          "QouqEes-xE4a5aZHvf0vl": {
+            "strings": {
+              "en-US": "Emulation"
+            },
+            "exportKey": "lamp_emulation_name"
+          },
+          "PVkdr9O5OsWfGEroSKnPV": {
+            "strings": {
+              "en-US": "Tungst Emul Off"
+            },
+            "exportKey": "tungsten_emulation_off"
+          },
+          "15u0H9kRWhe4nTSULZ076": {
+            "strings": {
+              "en-US": "The brightness of an integrated configuration display of a device."
+            },
+            "exportKey": "display_brightness_description"
+          },
+          "0R0ItVmB4R0vrxs3cfVdM": {
+            "strings": {
+              "en-US": "Up Flash Down Flash"
+            },
+            "exportKey": "up_flash_down_flash"
+          },
+          "bsatx5FKXEc9F9xB7nuU2": {
+            "strings": {
+              "en-US": "Brightness"
+            },
+            "exportKey": "display_brightness_name"
+          }
+        },
+        "sourceLocale": "en-US",
+        "structure3D": {
+          "codexId": "structure-3d",
+          "access": [
+            "read"
+          ],
+          "lifetime": "static",
+          "rootNodes": [
+            "2V3TV1rWlrZ5q4_YaCe_V"
+          ]
+        }
+      },
+      "zzD24LB_ZzplCQblhA-7i": {
+        "type": "deviceClass",
+        "orgId": {
+          "type": "org",
+          "id": "com.example"
+        },
+        "deviceClassId": "movable",
+        "deviceClassVersion": "1.0.0",
+        "basicData": {
+          "publishDate": "2023-08-12T16:00:00Z",
+          "author": "ESTA E1.73 Task Group",
+          "history": {
+            "2023-08-12T16:00:00Z": "Initial release"
+          },
+          "manufacturerName": "ESTA",
+          "manufacturerUrl": "https://www.esta.org",
+          "manufacturerEstaId": "0",
+          "modelName": "Movable",
+          "modelCategory": "other",
+          "modelSubcategory": "other",
+          "localized": {
+            "description": "jVK1L_ATnMPrRoguHICrL"
+          }
+        },
+        "libraries": {
+          "org.esta.lib.core": "1.0.0",
+          "org.esta.lib.motion": "1.0.0"
+        },
+        "parameterClasses": {},
+        "structureClasses": {},
+        "serializerClasses": {},
+        "resourceClasses": {},
+        "commandClasses": {},
+        "parameterEditors": [
+          "Tr3y_cIyEkGJOtDrjPyaV",
+          "VVisI4NKQSbp_D7F7eskw",
+          "Blbaf_4WuMtywFiTfhLTB",
+          "1nsLfEIzcraiNGmLcl82i",
+          "9ePwYG_61MDDU4BDgELii",
+          "RXlTyDkwVLFR4byNXn_zW",
+          "i94BYvkMHyorAjJLZIl4W",
+          "nVubtaRMYklCXW4z5geC_",
+          "LVMtG6-EwsMKaAlHV6AF6"
+        ],
+        "parameters": {
+          "Tr3y_cIyEkGJOtDrjPyaV": {
+            "codexId": "xRot",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/rotate/offset"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -180,
+            "maximum": 180,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "VVisI4NKQSbp_D7F7eskw": {
+            "codexId": "zPos",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/linear/position"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -300,
+            "maximum": 300,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "Blbaf_4WuMtywFiTfhLTB": {
+            "codexId": "zRot",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/rotate/offset"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -180,
+            "maximum": 180,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "1nsLfEIzcraiNGmLcl82i": {
+            "codexId": "yPos",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/linear/position"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -300,
+            "maximum": 300,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "9ePwYG_61MDDU4BDgELii": {
+            "codexId": "ySpin",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/rotate/spin"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -120,
+            "maximum": 120,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "RXlTyDkwVLFR4byNXn_zW": {
+            "codexId": "xSpin",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/rotate/spin"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -120,
+            "maximum": 120,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "i94BYvkMHyorAjJLZIl4W": {
+            "codexId": "yRot",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/rotate/offset"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -180,
+            "maximum": 180,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "nVubtaRMYklCXW4z5geC_": {
+            "codexId": "zSpin",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/rotate/spin"
+            },
+            "access": [
+              "write",
+              "readTarget"
+            ],
+            "lifetime": "runtime",
+            "minimum": -120,
+            "maximum": 120,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          },
+          "LVMtG6-EwsMKaAlHV6AF6": {
+            "codexId": "xPos",
+            "class": {
+              "type": "imported",
+              "library": "org.esta.lib.motion",
+              "codexId": "motion/linear/position"
+            },
+            "access": [
+              "readTarget",
+              "write"
+            ],
+            "lifetime": "runtime",
+            "minimum": -300,
+            "maximum": 300,
+            "default": {
+              "type": "numeric",
+              "value": 0
+            },
+            "localized": {}
+          }
+        },
+        "resourceEditors": [],
+        "resources": {},
+        "resourceAssets": {},
+        "commandEditors": [],
+        "commands": {},
+        "commandClassArguments": {},
+        "commandClassReturnValues": {},
+        "enumChoices": {},
+        "dmxSerializers": {
+          "-NFE-Fdu2gh57mzCeyyYh": {
+            "codexId": "dmx",
+            "access": [
+              "read"
+            ],
+            "lifetime": "persistent",
+            "chunks": {
+              "G6kXQJ2Ua8bAw2MDa-itu": {
+                "offsets": [
+                  13
+                ]
+              },
+              "KsKxWNT7ny5Z4ljfnLjD-": {
+                "offsets": [
+                  12
+                ]
+              },
+              "tJ4cAFzhcaP3jBd_QzCw1": {
+                "offsets": [
+                  2,
+                  3
+                ]
+              },
+              "8kLiE-oqASwmfZQRfnsG3": {
+                "offsets": [
+                  4,
+                  5
+                ]
+              },
+              "fcrwNJy7JD87_qeqpyy0M": {
+                "offsets": [
+                  6,
+                  7
+                ]
+              },
+              "IjZ7nl4bp7UtKDgJjWwM-": {
+                "offsets": [
+                  14
+                ]
+              },
+              "6lzwDBMcL3GLCCACDZLUD": {
+                "offsets": [
+                  8,
+                  9
+                ]
+              },
+              "N88KLkIZLqa5NAx2ORMb_": {
+                "offsets": [
+                  10,
+                  11
+                ]
+              },
+              "JoR1YwPWmWkz5kS0kzzk_": {
+                "offsets": [
+                  0,
+                  1
+                ]
+              }
+            },
+            "mappingGroups": {
+              "69H6XXmjRNFDSIOja_me0": {
+                "chunkId": "G6kXQJ2Ua8bAw2MDa-itu",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "9ePwYG_61MDDU4BDgELii"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -120,
+                          "end": 120
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 240
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "OKM58Ko9Gi1X7k-_4UTCx": {
+                "chunkId": "KsKxWNT7ny5Z4ljfnLjD-",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "RXlTyDkwVLFR4byNXn_zW"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -120,
+                          "end": 120
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 240
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "6QdTEkCaGIR2DtrjiRD2K": {
+                "chunkId": "tJ4cAFzhcaP3jBd_QzCw1",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "1nsLfEIzcraiNGmLcl82i"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -300,
+                          "end": 300
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 60000
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "DvZmj0qa_vNndNQfwkQmg": {
+                "chunkId": "8kLiE-oqASwmfZQRfnsG3",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "VVisI4NKQSbp_D7F7eskw"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -300,
+                          "end": 300
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 60000
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "HIgj5A0-70sM2vQVY8KYp": {
+                "chunkId": "fcrwNJy7JD87_qeqpyy0M",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "Tr3y_cIyEkGJOtDrjPyaV"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -180,
+                          "end": 180
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 36000
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "nJNT9UYcEwuevYHxnOFlh": {
+                "chunkId": "IjZ7nl4bp7UtKDgJjWwM-",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "nVubtaRMYklCXW4z5geC_"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -120,
+                          "end": 120
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 240
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "koTqFnKzoosF9fxczO7lW": {
+                "chunkId": "6lzwDBMcL3GLCCACDZLUD",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "i94BYvkMHyorAjJLZIl4W"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -180,
+                          "end": 180
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 36000
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "Uj1yjjxaKS5TJQO3J7PdG": {
+                "chunkId": "N88KLkIZLqa5NAx2ORMb_",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "Blbaf_4WuMtywFiTfhLTB"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -180,
+                          "end": 180
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 36000
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              },
+              "xVfG_5CBlIaD-EzbvC4aM": {
+                "chunkId": "JoR1YwPWmWkz5kS0kzzk_",
+                "index": 0,
+                "mappings": [
+                  {
+                    "mappedParam": {
+                      "id": "LVMtG6-EwsMKaAlHV6AF6"
+                    },
+                    "ranges": [
+                      {
+                        "bounds": {
+                          "type": "numeric",
+                          "start": -300,
+                          "end": 300
+                        },
+                        "chunkValues": {
+                          "type": "range",
+                          "chunkStart": 0,
+                          "chunkEnd": 60000
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "triggers": []
+              }
+            },
+            "conditions": {}
+          }
+        },
+        "structure3DNodes": {
+          "tzTPYM0WMG38HTyr4z6oc": {
+            "codexId": "node",
+            "children": [],
+            "transform": {
+              "type": "trs"
+            },
+            "controls": [
+              {
+                "type": "linear",
+                "axis": "x",
+                "commonAxis": "x",
+                "target": {
+                  "type": "parameter",
+                  "parameter": {
+                    "id": "LVMtG6-EwsMKaAlHV6AF6"
+                  }
+                }
+              },
+              {
+                "type": "rotate",
+                "axis": "x",
+                "commonAxis": "x",
+                "target": {
+                  "type": "parameter",
+                  "parameter": {
+                    "id": "Tr3y_cIyEkGJOtDrjPyaV"
+                  }
+                }
+              },
+              {
+                "type": "linear",
+                "axis": "y",
+                "commonAxis": "y",
+                "target": {
+                  "type": "parameter",
+                  "parameter": {
+                    "id": "1nsLfEIzcraiNGmLcl82i"
+                  }
+                }
+              },
+              {
+                "type": "rotate",
+                "axis": "y",
+                "commonAxis": "y",
+                "target": {
+                  "type": "parameter",
+                  "parameter": {
+                    "id": "i94BYvkMHyorAjJLZIl4W"
+                  }
+                }
+              },
+              {
+                "type": "linear",
+                "axis": "z",
+                "commonAxis": "z",
+                "target": {
+                  "type": "parameter",
+                  "parameter": {
+                    "id": "VVisI4NKQSbp_D7F7eskw"
+                  }
+                }
+              },
+              {
+                "type": "rotate",
+                "axis": "z",
+                "commonAxis": "z",
+                "target": {
+                  "type": "parameter",
+                  "parameter": {
+                    "id": "Blbaf_4WuMtywFiTfhLTB"
+                  }
+                }
+              }
+            ],
+            "localized": {}
+          }
+        },
+        "controlGroupsStructures": {},
+        "controlGroups": {},
+        "localizations": {
+          "jVK1L_ATnMPrRoguHICrL": {
+            "strings": {
+              "en-US": "Movement control for visualization and other virtual environments."
+            },
+            "exportKey": "movable_description"
+          }
+        },
+        "sourceLocale": "en-US",
+        "structure3D": {
+          "codexId": "structure",
+          "access": [
+            "read"
+          ],
+          "lifetime": "static",
+          "rootNodes": [
+            "tzTPYM0WMG38HTyr4z6oc"
+          ]
+        }
+      }
+    }
+  }
+}

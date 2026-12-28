@@ -270,6 +270,10 @@ export function deleteParameter(id: EntityId) {
       delete editor.enumChoices[choice.id];
     }
 
+    for (const group of Object.values(editor.controlGroups)) {
+      group.parameters = group.parameters.filter((ref) => ref.id !== id);
+    }
+
     delete editor.parameters[id];
     editor.parameterEditors = editor.parameterEditors.filter(
       (value) => value !== id,

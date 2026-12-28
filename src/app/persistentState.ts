@@ -1,4 +1,4 @@
-import * as StateV8 from "./persistentState/v8/state";
+import * as StateV9 from "./persistentState/v9/state";
 import {
   CHAIN_END_VERSION,
   getMigration,
@@ -20,11 +20,11 @@ import {
 //    snapshot and save file envelope into persistentState/vN/.
 
 // Re-exports from the current (most recent) state version.
-export * from "./persistentState/v8/state";
-export const VERSION = StateV8.VERSION;
+export * from "./persistentState/v9/state";
+export const VERSION = StateV9.VERSION;
 
-export type AppPersistentState = StateV8.AppPersistentState;
-const AppStateSchema = StateV8.AppStateSchema;
+export type AppPersistentState = StateV9.AppPersistentState;
+const AppStateSchema = StateV9.AppStateSchema;
 
 if (CHAIN_END_VERSION !== VERSION) {
   throw new Error(

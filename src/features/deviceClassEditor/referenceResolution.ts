@@ -8,9 +8,13 @@ import {
   CodexId,
   DeviceClassDocument,
   EntityId,
+  Parameter,
   ParameterReference,
 } from "app/persistentState";
-import { serializeParameterReference } from "utils/utils";
+import {
+  parseParameterReference,
+  serializeParameterReference,
+} from "utils/utils";
 
 // Builds codexId -> entityId over a table of entities that carry a codexId.
 // First writer wins for duplicate codexIds, which are already an invalid state.
@@ -59,6 +63,26 @@ export function parameterReferenceString(
     codexId: parameterCurrentCodexId(editor, ref),
     index: ref.index,
   });
+}
+
+// The inverse of parameterReferenceString.
+export function parameterReferenceFromString(
+  editor: Pick<DeviceClassDocument, "parameters">,
+  reference: string,
+): ParameterReference {
+  const { codexId, index } = parseParameterReference(reference);
+  return toEditorParameterReference(editor, codexId, index);
+}
+
+// Every reference that can be made to a parameter: one per instance if it has
+// a fixed count above 1, otherwise just the parameter itself.
+export function parameterInstanceReferences(
+  id: EntityId,
+  { count }: Pick<Parameter, "count">,
+): ParameterReference[] {
+  return count?.type === "fixed" && count.value > 1
+    ? Array.from({ length: count.value }, (_, index) => ({ id, index }))
+    : [{ id }];
 }
 
 // --- Resource references --------------------------------------------------

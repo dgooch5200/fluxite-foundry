@@ -143,6 +143,19 @@ export const DEVICE_CLASS_LOCALIZATIONS: LocalizationRegistry<DeviceClassDocumen
       },
     },
 
+    controlGroups: {
+      kind: "table",
+      label: msg({
+        id: "localizations.entity.controlGroup",
+        message: "Control group",
+      }),
+      fields: {
+        name: {
+          label: msg({ id: "localizations.field.name", message: "Name" }),
+        },
+      },
+    },
+
     enumChoices: {
       kind: "table",
       label: msg({
