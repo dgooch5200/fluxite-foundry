@@ -334,6 +334,10 @@ export function deleteCommand(id: EntityId) {
       delete editor.enumChoices[choice.id];
     }
 
+    for (const group of Object.values(editor.controlGroups)) {
+      group.commands = group.commands.filter((command) => command !== id);
+    }
+
     delete editor.commands[id];
     editor.commandEditors = editor.commandEditors.filter(
       (value) => value !== id,

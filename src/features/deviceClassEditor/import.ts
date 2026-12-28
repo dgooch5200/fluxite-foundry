@@ -26,6 +26,7 @@ import {
   codexIdAsEntityId,
   commandArgKeyToEditor,
   commandExclusionsToEditor,
+  parameterReferenceFromString,
   paramExclusionsToEditor,
   resolveCommandId,
   toEditorParameterReference,
@@ -57,6 +58,7 @@ import {
 import { getDefaultDeviceClass } from "codex/codex";
 import { emptyLibraryIndex, importClasses, LibraryIndex } from "codex/library";
 import { assetStorage } from "app/assetStorage";
+import { isControlGroups } from "./export";
 
 export interface ArchiveToImport {
   archiveFile: File;
@@ -155,6 +157,8 @@ export function getImportedDeviceClassEditor(
     commandClassReturnValues: {},
     enumChoices: {},
     dmxSerializers: {},
+    controlGroupsStructures: {},
+    controlGroups: {},
     localizations,
     sourceLocale: codexClass.locale,
   };
@@ -174,6 +178,7 @@ export function getImportedDeviceClassEditor(
   importResources(codexClass, editor, deviceLibraryIndex);
   importCommands(codexClass, editor, deviceLibraryIndex, locKeys);
 
+  importControlGroups(codexClass, editor, locKeys);
   importDmxSerializers(codexClass, editor);
 
   return editor;
@@ -506,6 +511,59 @@ async function loadResourceAssets(
 // ---------------------------------------------------------------------------
 // DMX Conversion
 // ---------------------------------------------------------------------------
+
+// Delver passes a structure's value through without validating it, so anything
+// that does not have the expected shape is skipped here.
+function importControlGroups(
+  imported: DeviceClass,
+  editor: DeviceClassDocument,
+  locKeys: ImportedLocalizationKeys,
+) {
+  const strings = (value: unknown): string[] =>
+    Array.isArray(value)
+      ? value.filter((item): item is string => typeof item === "string")
+      : [];
+
+  function importGroups(groups: unknown): EntityId[] {
+    if (!Array.isArray(groups)) {
+      return [];
+    }
+
+    return groups.map((group: Record<string, unknown> | null) => {
+      const name = group?.["@name"];
+      const id = newEntityId();
+      editor.controlGroups[id] = {
+        groups: importGroups(group?.groups),
+        parameters: strings(group?.parameters).map((reference) =>
+          parameterReferenceFromString(editor, reference),
+        ),
+        commands: strings(group?.commands).map((codexId) =>
+          resolveCommandId(editor, CodexId(codexId)),
+        ),
+        localized: {
+          name: locKeys.of(typeof name === "string" ? name : undefined),
+        },
+      };
+      return id;
+    });
+  }
+
+  for (const [codexId, structure] of Object.entries(
+    imported.structures ?? {},
+  )) {
+    if (!isControlGroups(structure)) {
+      continue;
+    }
+
+    const { access, lifetime, default: value } = structure.value;
+    editor.controlGroupsStructures[newEntityId()] = {
+      codexId: CodexId(codexId),
+      access,
+      lifetime,
+      groups: importGroups(value?.groups),
+    };
+  }
+}
 
 function importDmxSerializers(
   imported: DeviceClass,

@@ -42,6 +42,7 @@ import {
   parseParameterReference,
   serializeParameterReference,
 } from "utils/utils";
+import { parameterInstanceReferences } from "../referenceResolution";
 import { MappingRangeEditorDialog } from "./MappingRangeEditorDialog";
 import { MappingRangeText } from "./MappingRangeText";
 import {
@@ -97,34 +98,16 @@ interface DmxParameterMappingProps {
 function generateParameterCandidates(
   mappableParams: Record<EntityId, MappableParameter>,
 ): { ref: ParameterReference; str: string; mappable: MappableParameter }[] {
-  const candidates: {
-    ref: ParameterReference;
-    str: string;
-    mappable: MappableParameter;
-  }[] = [];
-
-  for (const [id, mappable] of Object.entries(mappableParams)) {
-    const codexId = mappable.param.codexId;
-    const count = mappable.param.count;
-    const countValue = count?.type === "fixed" ? count.value : undefined;
-    if (countValue !== undefined && countValue > 1) {
-      for (let i = 0; i < countValue; i++) {
-        candidates.push({
-          ref: { id: EntityId(id), index: i },
-          str: serializeParameterReference({ codexId, index: i }),
-          mappable,
-        });
-      }
-    } else {
-      candidates.push({
-        ref: { id: EntityId(id) },
-        str: serializeParameterReference({ codexId }),
-        mappable,
-      });
-    }
-  }
-
-  return candidates;
+  return Object.entries(mappableParams).flatMap(([id, mappable]) =>
+    parameterInstanceReferences(EntityId(id), mappable.param).map((ref) => ({
+      ref,
+      str: serializeParameterReference({
+        codexId: mappable.param.codexId,
+        index: ref.index,
+      }),
+      mappable,
+    })),
+  );
 }
 
 function referenceDisplayString(

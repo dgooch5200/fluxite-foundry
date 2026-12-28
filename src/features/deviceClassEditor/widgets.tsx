@@ -7,6 +7,7 @@ import { DmxEditor } from "./dmxEditor/DmxEditor";
 import { DmxController } from "./controller/DmxController";
 import { ResourcesEditor } from "./resourcesEditor/ResourcesEditor";
 import { CommandsEditor } from "./commandsEditor/CommandsEditor";
+import { ControlGroupsEditor } from "./controlGroupsEditor/ControlGroupsEditor";
 import { ClassesEditor } from "features/classEditors/ClassesEditor";
 import { DeviceClassClassEditing } from "./classEditing";
 
@@ -83,6 +84,17 @@ export const WIDGETS: Record<string, EditorWidget> = {
       message: "Create and edit commands for the device class",
     }),
     factory: () => <CommandsEditor />,
+  },
+  controlGroupsEditor: {
+    name: msg({
+      id: "deviceClassEditor.widget.controlGroupsEditor.name",
+      message: "Control Groups",
+    }),
+    description: msg({
+      id: "deviceClassEditor.widget.controlGroupsEditor.description",
+      message: "Group the parameters and commands that belong together",
+    }),
+    factory: () => <ControlGroupsEditor />,
   },
   classesEditor: {
     name: msg({
