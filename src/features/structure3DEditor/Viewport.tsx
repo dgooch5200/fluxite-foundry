@@ -57,9 +57,11 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GLTF, OrbitControls } from "three-stdlib";
 import {
+  ControlGroup,
   EntityId,
   Parameter,
   ParameterReference,
+  Structure3DControlType,
   Structure3DFinish,
   structure3DFinishes,
 } from "app/persistentState";
@@ -90,6 +92,7 @@ import {
   shadeSmooth,
   STRUCTURE_TO_THREE,
 } from "./sceneGraph";
+import { beamDimmers, LightBeam } from "./lightBeam";
 import { frameObject, OrbitDirection, orbitCamera, zoomCamera } from "./camera";
 import {
   repairModelMesh,
@@ -210,6 +213,7 @@ const FINISH_NAMES: Record<Structure3DFinish, MessageDescriptor> = {
 };
 
 const NO_PARAMETERS: Record<EntityId, Parameter> = {};
+const NO_GROUPS: Record<EntityId, ControlGroup> = {};
 
 // So a node's axes don't swallow clicks on everything near them.
 const RAYCAST_PARAMS: RaycasterParameters = {
@@ -271,12 +275,21 @@ const FACE_ORIENTATION = new ShaderMaterial({
   `,
 });
 
+// For parameters that don't give their own.
+const DEFAULT_RANGES: Record<Structure3DControlType, [number, number]> = {
+  rotate: [-180, 180],
+  linear: [-1, 1],
+  beam: [0, 1],
+};
+
 interface PoseControl {
   id: string;
   key: string;
   nodeCodexId: string;
   min: number;
   max: number;
+  /** Its value until it is posed. */
+  initial: number;
   drivenByDmx: boolean;
 }
 
@@ -295,6 +308,8 @@ export const Structure3DViewport = ({
   const nodes = useStructure3DNodes();
   const parameters =
     useCurrentEditorPart((editor) => editor.parameters) ?? NO_PARAMETERS;
+  const controlGroups =
+    useCurrentEditorPart((editor) => editor.controlGroups) ?? NO_GROUPS;
   const dmxStates = useDmxParamStates();
   const controls = useRef<OrbitControls>(null);
   const settings = useStructure3DViewSettings();
@@ -307,9 +322,54 @@ export const Structure3DViewport = ({
   const [faceOrientation, setFaceOrientation] = useState(false);
   const [modelMenu, setModelMenu] = useState<ModelMenuTarget>();
 
+  const parameterKey = (ref: ParameterReference) =>
+    parameterReferenceString({ parameters }, ref);
+
+  const poseControls = useMemo(() => {
+    const dimmerKeys = new Set<string>();
+
+    return Object.entries(nodes).flatMap(([nodeId, node]) =>
+      node.controls.flatMap(({ type, target }, index) => {
+        const isBeam = type === "beam";
+        const refs = isBeam
+          ? beamDimmers({ parameters, controlGroups }, target)
+          : target.type === "parameter"
+            ? [target.parameter]
+            : [];
+
+        return refs.flatMap((ref): PoseControl[] => {
+          const key = parameterKey(ref);
+          if (isBeam) {
+            // Beams can share a dimmer, which needs only one slider.
+            if (dimmerKeys.has(key)) return [];
+            dimmerKeys.add(key);
+          }
+          const { minimum, maximum } = parameters[ref.id] ?? {};
+          const [defaultMin, defaultMax] = DEFAULT_RANGES[type];
+          const max = typeof maximum === "number" ? maximum : defaultMax;
+          return [
+            {
+              id: `${nodeId}-${index}-${key}`,
+              key,
+              nodeCodexId: node.codexId,
+              min: typeof minimum === "number" ? minimum : defaultMin,
+              max,
+              // A beam starts out lit, so that it can be seen.
+              initial: isBeam ? max : 0,
+              drivenByDmx: dmxStates?.[key] !== undefined,
+            },
+          ];
+        });
+      }),
+    );
+  }, [nodes, parameters, controlGroups, dmxStates]);
+
   // The running DMX controller overrides the sliders it has values for.
   const values = useMemo(
     () => ({
+      ...Object.fromEntries(
+        poseControls.map(({ key, initial }) => [key, initial]),
+      ),
       ...pose,
       ...Object.fromEntries(
         Object.entries(dmxStates ?? {}).map(([key, state]) => [
@@ -318,33 +378,7 @@ export const Structure3DViewport = ({
         ]),
       ),
     }),
-    [dmxStates, pose],
-  );
-
-  const parameterKey = (ref: ParameterReference) =>
-    parameterReferenceString({ parameters }, ref);
-
-  const poseControls: PoseControl[] = Object.entries(nodes).flatMap(
-    ([nodeId, node]) =>
-      node.controls.flatMap((control, index) => {
-        if (control.target.type !== "parameter" || control.type === "beam") {
-          return [];
-        }
-        const { minimum, maximum } =
-          parameters[control.target.parameter.id] ?? {};
-        const extent = control.type === "rotate" ? 180 : 1;
-        const key = parameterKey(control.target.parameter);
-        return [
-          {
-            id: `${nodeId}-${index}`,
-            key,
-            nodeCodexId: node.codexId,
-            min: typeof minimum === "number" ? minimum : -extent,
-            max: typeof maximum === "number" ? maximum : extent,
-            drivenByDmx: dmxStates?.[key] !== undefined,
-          },
-        ];
-      }),
+    [poseControls, dmxStates, pose],
   );
 
   const resourceIds = useMemo(
@@ -384,6 +418,10 @@ export const Structure3DViewport = ({
         control.target.type === "parameter"
           ? (values[parameterKey(control.target.parameter)] ?? 0)
           : 0,
+      beamBrightness: (control) =>
+        beamDimmers({ parameters, controlGroups }, control.target)
+          .map((ref) => MathUtils.clamp(values[parameterKey(ref)] ?? 0, 0, 1))
+          .reduce((product, value) => product * value, 1),
       model: (node) => {
         const gltf = node.visual && gltfs.get(node.visual.resource);
         const model =
@@ -405,6 +443,7 @@ export const Structure3DViewport = ({
     nodes,
     structure,
     parameters,
+    controlGroups,
     values,
     gltfs,
     finish,
@@ -415,7 +454,8 @@ export const Structure3DViewport = ({
   useEffect(
     () => () =>
       root.traverse((object) => {
-        if (object instanceof AxesHelper) object.dispose();
+        if (object instanceof AxesHelper || object instanceof LightBeam)
+          object.dispose();
       }),
     [root],
   );

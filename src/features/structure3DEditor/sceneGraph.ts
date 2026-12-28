@@ -22,6 +22,7 @@ import {
   Structure3DNode,
   Structure3DTransform,
 } from "app/persistentState";
+import { LightBeam } from "./lightBeam";
 import { SMOOTH_ANGLE } from "./meshRepair";
 
 // The structure is Z-up; three.js and glTF are Y-up.
@@ -66,6 +67,8 @@ export function nodeMatrix(transform: Structure3DTransform): Matrix4 {
 interface StructureObjectOptions {
   /** Degrees for rotate controls, meters for linear ones. */
   controlValue?: (control: Structure3DControl) => number;
+  /** From 0 to 1, for beam controls. */
+  beamBrightness?: (control: Structure3DControl) => number;
   /** In glTF's Y-up orientation. */
   model?: (node: Structure3DNode) => Object3D | undefined;
 }
@@ -99,6 +102,11 @@ export function buildStructureObject(
         controlGroup.position[control.axis] += value;
       if (control.type === "rotate")
         controlGroup.rotation[control.axis] += MathUtils.degToRad(value);
+      if (control.type === "beam") {
+        const brightness = options.beamBrightness?.(control) ?? 0;
+        if (brightness > 0)
+          controlGroup.add(new LightBeam(control.axis, brightness));
+      }
     });
     nodeGroup.add(controlGroup);
 

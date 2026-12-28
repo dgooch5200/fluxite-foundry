@@ -18,8 +18,11 @@ import { ModelMenu, Structure3DViewport } from "./Viewport";
 import { gltfObjectNames } from "./sceneGraph";
 import { parseGltfAsset } from "./useGltf";
 import {
+  addControlGroups,
+  addDimmers,
   addMotionParameters,
   addStructureWithRoot,
+  control,
   MODEL,
   PAN,
   ROOT,
@@ -90,6 +93,30 @@ describe("Structure3DViewport", () => {
     await user.keyboard("{ArrowRight}");
     expect(pan).toHaveAttribute("aria-valuenow", "1");
     expect(currentEditor()).toBe(before);
+  });
+
+  it("has one slider for a dimmer that beams share, starting at full", async () => {
+    const user = userEvent.setup();
+    const dimmer = EntityId("dimmer");
+    const beam = control("beam", {
+      type: "controlGroups",
+      controlGroups: [EntityId("group")],
+    });
+    addDimmers(dimmer);
+    addControlGroups([EntityId("group")], {
+      group: { parameters: [{ id: dimmer }] },
+    });
+    addStructureWithRoot({ controls: [beam, beam] });
+    render(<Structure3DViewport onSelectNode={vi.fn()} />);
+
+    const slider = screen.getByRole("slider", { name: "dimmer on base" });
+    expect(slider).toHaveAttribute("aria-valuemin", "0");
+    expect(slider).toHaveAttribute("aria-valuemax", "1");
+    expect(slider).toHaveAttribute("aria-valuenow", "1");
+
+    act(() => slider.focus());
+    await user.keyboard("{Home}");
+    expect(slider).toHaveAttribute("aria-valuenow", "0");
   });
 
   it("has buttons to orbit the camera and center it on the selection", () => {

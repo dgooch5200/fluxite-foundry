@@ -59,6 +59,24 @@ export function addMotionResource(
   });
 }
 
+export function addDimmers(...ids: EntityId[]) {
+  updateCurrentEditor(testUndoLabel("Add dimmers"), (editor) => {
+    for (const id of ids) {
+      editor.parameters[id] = {
+        codexId: CodexId(id),
+        class: {
+          type: "imported",
+          library: "org.esta.lib.intensity-color",
+          codexId: CodexId("intensity/dimmer"),
+        },
+        access: ["write"],
+        lifetime: "runtime",
+        localized: {},
+      };
+    }
+  });
+}
+
 /** Adds a "control-groups" structure whose outer groups are the given IDs. */
 export function addControlGroups(
   rootGroups: EntityId[],
