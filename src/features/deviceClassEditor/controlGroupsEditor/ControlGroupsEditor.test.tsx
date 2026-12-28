@@ -212,6 +212,24 @@ describe("ControlGroupsEditor", () => {
     ).toBeInTheDocument();
   });
 
+  it("keeps structure IDs distinct from the 3D structure's ID", async () => {
+    updateCurrentEditor(testUndoLabel("Test Change"), (editor) => {
+      editor.structure3D = {
+        codexId: CodexId("control-groups"),
+        access: ["read"],
+        lifetime: "static",
+        rootNodes: [],
+      };
+    });
+    const user = await renderWithGroups(0);
+    const id = screen.getByLabelText("ID");
+    expect(id).toHaveValue("control-groups-1");
+
+    await user.clear(id);
+    await user.type(id, "control-groups{Enter}");
+    expect(id).toHaveValue("control-groups-1");
+  });
+
   it("rejects a structure ID that is already in use", async () => {
     const user = await renderWithGroups(0);
     await user.click(

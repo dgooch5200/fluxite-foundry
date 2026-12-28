@@ -31,6 +31,7 @@ import { localize } from "features/localizations/localize";
 import { getUniqueItemId, serializeParameterReference } from "utils/utils";
 import {
   getCurrentEditor,
+  structureCodexIds,
   updateCurrentEditor,
   useCurrentEditorPart,
   useCurrentEditorPartShallow,
@@ -249,7 +250,9 @@ export function createStructure3D() {
     }
 
     editor.structure3D = {
-      codexId: CodexId(STRUCTURE_3D_CLASS),
+      codexId: CodexId(
+        getUniqueItemId(structureCodexIds(editor), STRUCTURE_3D_CLASS),
+      ),
       access: ["read"],
       lifetime: "static",
       rootNodes: [],

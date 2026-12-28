@@ -7,6 +7,7 @@ import {
   resetAllStores,
   testUndoLabel,
 } from "test/utils";
+import { CodexId, EntityId } from "app/persistentState";
 import { updateCurrentEditor } from "features/deviceClassEditor/state";
 import { Structure3DEditor } from "./Structure3DEditor";
 import { MOTION_LIBRARY } from "features/deviceClassEditor/export";
@@ -88,6 +89,29 @@ describe("Structure3DEditor", () => {
       lifetime: "static",
       rootNodes: [],
     });
+  });
+
+  it("keeps its ID distinct from the other structures' IDs", async () => {
+    const user = userEvent.setup();
+    updateCurrentEditor(testUndoLabel("Add control groups"), (editor) => {
+      editor.controlGroupsStructures[EntityId("groups-id")] = {
+        codexId: CodexId("structure-3d"),
+        access: ["read"],
+        lifetime: "static",
+        groups: [],
+      };
+    });
+    render(<Structure3DEditor />);
+
+    await user.click(
+      screen.getByRole("button", { name: "Create Structure 3D" }),
+    );
+    expect(currentEditor().structure3D!.codexId).toBe("structure-3d-1");
+
+    const id = screen.getByLabelText("ID");
+    await user.clear(id);
+    await user.type(id, "structure-3d{Enter}");
+    expect(currentEditor().structure3D!.codexId).toBe("structure-3d-1");
   });
 
   it("warns once a control's parameter is deleted", async () => {

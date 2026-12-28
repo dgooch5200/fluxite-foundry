@@ -12,6 +12,7 @@ import {
   SidebarLayoutMain,
   SidebarLayoutSidebar,
 } from "components/SidebarLayout";
+import { useOtherStructureCodexIds } from "features/deviceClassEditor/state";
 import { validateNewItemId } from "utils/inputValidation";
 import {
   createStructure3D,
@@ -97,6 +98,7 @@ const EmptyState = () => (
 
 const StructureEditor = ({ structure }: { structure: Structure3D }) => {
   const idPrefix = useId();
+  const otherCodexIds = useOtherStructureCodexIds(structure.codexId);
 
   return (
     <div className="flex flex-wrap gap-4">
@@ -112,7 +114,7 @@ const StructureEditor = ({ structure }: { structure: Structure3D }) => {
               draft.codexId = CodexId(newValue);
             })
           }
-          validator={(input) => validateNewItemId(input, [])}
+          validator={(input) => validateNewItemId(input, otherCodexIds)}
         />
       </FieldSet>
       <AccessLifetimeFields

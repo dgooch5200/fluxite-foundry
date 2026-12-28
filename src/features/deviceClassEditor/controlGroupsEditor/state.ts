@@ -11,6 +11,7 @@ import {
 import { localize } from "features/localizations/localize";
 import { getUniqueItemId, ItemEditor } from "utils/utils";
 import {
+  structureCodexIds,
   updateCurrentEditor,
   useCurrentEditorPart,
   useCurrentEditorPartShallow,
@@ -190,11 +191,10 @@ export function useMembersOfOtherGroups(
 
 export function addControlGroupsStructure() {
   updateCurrentEditor(UNDO.addStructure, (editor) => {
-    const inUse = Object.values(editor.controlGroupsStructures).map(
-      ({ codexId }) => codexId,
-    );
     editor.controlGroupsStructures[newEntityId()] = {
-      codexId: CodexId(getUniqueItemId(inUse, "control-groups")),
+      codexId: CodexId(
+        getUniqueItemId(structureCodexIds(editor), "control-groups"),
+      ),
       access: ["read"],
       lifetime: "static",
       groups: [],

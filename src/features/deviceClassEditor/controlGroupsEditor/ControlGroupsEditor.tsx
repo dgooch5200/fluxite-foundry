@@ -17,6 +17,7 @@ import { ValidatedInput } from "components/ValidatedInput";
 import { Button } from "components/scn-ui/Button";
 import { Label } from "components/scn-ui/Label";
 import { validateNewItemId } from "utils/inputValidation";
+import { useOtherStructureCodexIds } from "../state";
 import {
   addControlGroup,
   addControlGroupsStructure,
@@ -118,12 +119,7 @@ export const ControlGroupsEditor = () => {
       onAddItem={addControlGroupsStructure}
       onDeleteItem={(structure) => deleteControlGroupsStructure(structure.id)}
       renderActiveEditor={(structure) => (
-        <StructureEditor
-          id={structure.id}
-          otherCodexIds={structures
-            .filter((other) => other.id !== structure.id)
-            .map((other) => other.codexId)}
-        />
+        <StructureEditor id={structure.id} codexId={structure.codexId} />
       )}
     />
   );
@@ -131,11 +127,12 @@ export const ControlGroupsEditor = () => {
 
 interface StructureEditorProps {
   id: EntityId;
-  otherCodexIds: string[];
+  codexId: CodexId;
 }
 
-const StructureEditor = ({ id, otherCodexIds }: StructureEditorProps) => {
+const StructureEditor = ({ id, codexId }: StructureEditorProps) => {
   const idPrefix = useId();
+  const otherCodexIds = useOtherStructureCodexIds(codexId);
   const structure = useControlGroupsStructure(id);
 
   if (!structure) {
@@ -150,7 +147,7 @@ const StructureEditor = ({ id, otherCodexIds }: StructureEditorProps) => {
         </Label>
         <ValidatedInput
           id={`${idPrefix}-id`}
-          value={structure.codexId}
+          value={codexId}
           onConfirm={(newValue) =>
             changeControlGroupsStructureCodexId(id, CodexId(newValue))
           }

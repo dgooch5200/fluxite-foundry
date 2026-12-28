@@ -72,6 +72,24 @@ export function useCurrentEditorPartShallow<T>(
   return useCurrentDocumentPartShallow(documentTypes.DEVICE_CLASS, reducer);
 }
 
+// A device class keeps its structures of every class under one set of IDs.
+export function structureCodexIds(
+  editor: Pick<DeviceClassDocument, "structure3D" | "controlGroupsStructures">,
+): CodexId[] {
+  return [
+    ...(editor.structure3D ? [editor.structure3D] : []),
+    ...Object.values(editor.controlGroupsStructures),
+  ].map(({ codexId }) => codexId);
+}
+
+export function useOtherStructureCodexIds(codexId: CodexId): CodexId[] {
+  return (
+    useCurrentEditorPartShallow((editor) =>
+      structureCodexIds(editor).filter((other) => other !== codexId),
+    ) ?? []
+  );
+}
+
 export function useDeviceLibrary(): Library | undefined {
   return useCurrentEditorPartShallow((editor) => ({
     parameterClasses: editor.parameterClasses,
